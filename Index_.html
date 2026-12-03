@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Sesión 14: Valores extremos, puntos críticos, monotonía y concavidad — Prof. Herbert Bolívar Vásquez</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-input: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #fdf3dc;
+      --error-bg: #fbeaea;
+      --tag-warm-bg: #f5e6c4;
+      --secondary-soft-bg: #e7eff2;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --input-border: 1px solid var(--outline-input);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: var(--space-xs);
+    }
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.4;
+      margin-top: var(--space-sm);
+      max-width: 65ch;
+    }
+
+    /* Figure cards & aside boxes */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-tight {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .mono-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .callout-warm {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .callout-positive {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .callout-error {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-sim {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Header TOC Index */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-item:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--input-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-selected="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Inputs & labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags & badges */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+    .tag-blue {
+      background: var(--secondary-soft-bg);
+      color: var(--secondary);
+    }
+    .tag-green {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-red {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SVG Plot containers */
+    .plot-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .plot-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 240px;
+    }
+    .plot-svg-compact {
+      min-height: 170px;
+    }
+    .plot-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Sign strips */
+    .sign-strip {
+      display: flex;
+      align-items: stretch;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      margin-top: var(--space-xs);
+    }
+    .sign-seg {
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+      font-weight: 600;
+      border-right: 1px solid var(--outline-variant);
+    }
+    .sign-seg:last-child { border-right: none; }
+    .sign-pos { background: var(--positive-bg); color: var(--positive); }
+    .sign-neg { background: var(--error-bg); color: var(--error); }
+    .sign-up { background: var(--secondary-soft-bg); color: var(--secondary); }
+    .sign-down { background: var(--warning-bg); color: var(--tertiary); }
+
+    /* Interactive details / reveal panels */
+    details.step-reveal {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.step-reveal summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.step-reveal[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Quiz options */
+    .choice-grid {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .choice-btn {
+      text-align: left;
+      justify-content: flex-start;
+      font-weight: 500;
+      background: var(--surface-container-low);
+      border: var(--input-border);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover { background: var(--surface-container); }
+    .choice-btn.is-selected {
+      background: var(--secondary-soft-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Timeline bar for 90-min lesson plan */
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: 15fr 35fr 25fr 15fr;
+      gap: 2px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-seg {
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .tl-1 { background: var(--primary-container); color: var(--on-primary-container); }
+    .tl-2 { background: var(--secondary); color: var(--on-primary); }
+    .tl-3 { background: var(--positive); color: var(--on-primary); }
+    .tl-4 { background: var(--primary); color: var(--on-primary); }
+
+    /* Section spacing & reveals */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for adaptive split cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .inner-split { grid-template-columns: 1fr !important; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 780px) {
+      .two-col-asym,
+      .two-col-sim {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card { padding: var(--space-md); }
+      .timeline-bar { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- ==================== HEADER / DOSSIER OPENING ==================== -->
+    <header class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sesión 14 · Cálculo Diferencial</span>
+          <span class="dossier-meta">Duración: 90 minutos · Modalidad interactiva</span>
+        </div>
+        <span class="dossier-meta">Docente: Herbert Bolívar Vásquez</span>
+      </div>
+
+      <div>
+        <h1 class="title">Valores extremos, puntos críticos, monotonía y concavidad</h1>
+        <p class="standfirst">Cómo la primera y la segunda derivada revelan la anatomía completa de una curva: dónde alcanza sus cumbres y valles, dónde crece o decrece, y hacia dónde se arquea respecto a sus rectas tangentes.</p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="figure-card figure-card-tight">
+          <div class="dossier-meta">Docente responsable</div>
+          <div class="subhead-title" style="margin-top: var(--space-xs);">Herbert Bolívar Vásquez</div>
+          <div class="dossier-meta" style="text-transform: none; margin-top: var(--space-xs);">Cátedra de Cálculo Diferencial</div>
+        </div>
+        <div class="figure-card figure-card-tight">
+          <div class="dossier-meta">Público objetivo</div>
+          <div class="figure-value" style="font-size: 1.35rem; margin-top: var(--space-xs);">1.er Año</div>
+          <div class="dossier-meta" style="text-transform: none; margin-top: var(--space-xs);">Ingeniería y Ciencias</div>
+        </div>
+        <div class="figure-card figure-card-tight">
+          <div class="dossier-meta">Estructura de clase</div>
+          <div class="figure-value" style="font-size: 1.35rem; margin-top: var(--space-xs);">90 min</div>
+          <div class="dossier-meta" style="text-transform: none; margin-top: var(--space-xs);">4 bloques · 9 secciones</div>
+        </div>
+        <div class="figure-card figure-card-tight">
+          <div class="dossier-meta">Progreso guardado</div>
+          <div class="figure-value" id="progress-badge" style="font-size: 1.35rem; margin-top: var(--space-xs);">0 / 5</div>
+          <div class="dossier-meta" style="text-transform: none; margin-top: var(--space-xs);">Actividades completadas</div>
+        </div>
+      </div>
+
+      <nav aria-label="Índice de la sesión">
+        <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Ruta de la sesión (9 secciones)</div>
+        <div class="toc-grid">
+          <a class="toc-item" href="#sec-01"><span class="index-num">01</span><span>Presentación y propósitos</span></a>
+          <a class="toc-item" href="#sec-02"><span class="index-num">02</span><span>Inicio: Situación detonante</span></a>
+          <a class="toc-item" href="#sec-03"><span class="index-num">03</span><span>Desarrollo matemático</span></a>
+          <a class="toc-item" href="#sec-04"><span class="index-num">04</span><span>Ejemplos y práctica</span></a>
+          <a class="toc-item" href="#sec-05"><span class="index-num">05</span><span>Simulador interactivo</span></a>
+          <a class="toc-item" href="#sec-06"><span class="index-num">06</span><span>Dificultades frecuentes</span></a>
+          <a class="toc-item" href="#sec-07"><span class="index-num">07</span><span>Cierre y evaluación</span></a>
+          <a class="toc-item" href="#sec-08"><span class="index-num">08</span><span>Guía para el docente</span></a>
+          <a class="toc-item" href="#sec-09"><span class="index-num">09</span><span>Fuentes y uso de IA</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== SECCIÓN 01: PRESENTACIÓN ==================== -->
+    <section id="sec-01" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Presentación</span>
+          <span class="dossier-meta">Encuadre del curso · Prerrequisitos · Propósitos</span>
+        </div>
+        <span class="index-num">01 / 09</span>
+      </div>
+
+      <div class="two-col-asym">
+        <div class="figure-card">
+          <h2 class="section-title">Encuadre de la Sesión 14</h2>
+          <p>En la Sesión 13 resolvimos formas indeterminadas con la regla de L’Hôpital y dejamos abierta una pregunta geométrica sobre la función \(y = x\ln x\): la curva descendía por debajo del eje horizontal y volvía a subir, sugiriendo un punto mínimo exacto.</p>
+          <p>Hoy, bajo la conducción del docente <strong>Herbert Bolívar Vásquez</strong>, daremos el paso central de las aplicaciones de la derivada: pasar de calcular tasas puntuales de cambio a <strong>reconstruir la forma global de una gráfica</strong> con rigor lógico.</p>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Conocimientos previos requeridos</div>
+            <ul>
+              <li><strong>Límites y continuidad:</strong> continuidad en intervalos cerrados \([a, b]\) y comportamiento asintótico cuando \(x \to \pm\infty\) o \(x \to 0^+\).</li>
+              <li><strong>Derivada como pendiente:</strong> interpretación geométrica de \(f'(c)\) y reconocimiento de puntos sin derivada (cúspides, esquinas, tangentes verticales).</li>
+              <li><strong>Reglas de derivación:</strong> potencia con exponentes fraccionarios (\(x^{2/3}\), \(x^{5/3}\)), producto (\(x\ln x\)) y derivación de orden superior (\(f''\)).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Propósitos de aprendizaje comprobables</div>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant);">Al término de los 90 minutos, cada estudiante será capaz de:</p>
+          <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+              <span class="index-num">P1</span> <strong>Distinguir y localizar extremos:</strong> diferenciar máximos/mínimos absolutos de locales, separando el valor extremo \(f(c)\) de su ubicación \(c\).
+            </div>
+            <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+              <span class="index-num">P2</span> <strong>Aplicar TVE y Fermat:</strong> verificar continuidad en \([a,b]\), hallar todos los puntos críticos (\(f'(c)=0\) o \(f'(c)\) no existe) y aplicar el método del intervalo cerrado.
+            </div>
+            <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+              <span class="index-num">P3</span> <strong>Clasificar monotonía y extremos:</strong> usar tablas de signos de \(f'\) y el Criterio de la Primera Derivada para justificar crecimiento y extremos locales.
+            </div>
+            <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+              <span class="index-num">P4</span> <strong>Determinar concavidad e inflexión:</strong> analizar el signo de \(f''\), identificar puntos de inflexión y comparar la curva frente a sus rectas tangentes.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Verificación rápida de prerrequisitos (diagnóstico inicial)</div>
+        <p style="font-size: 0.94rem;">Antes de iniciar el desarrollo formal, marca tu nivel de dominio en cada base previa:</p>
+        <div class="btn-row" id="prereq-checks" style="margin-top: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" id="pre-1" aria-pressed="false" onclick="togglePrereq('pre-1')">Derivada de \(x^{2/3}\)</button>
+          <button type="button" class="btn btn-secondary" id="pre-2" aria-pressed="false" onclick="togglePrereq('pre-2')">Derivada de \(x\ln x\)</button>
+          <button type="button" class="btn btn-secondary" id="pre-3" aria-pressed="false" onclick="togglePrereq('pre-3')">Continuidad en \([a,b]\)</button>
+          <button type="button" class="btn btn-secondary" id="pre-4" aria-pressed="false" onclick="togglePrereq('pre-4')">Límites laterales y al infinito</button>
+        </div>
+        <p id="prereq-feedback" class="plot-caption" style="margin-top: var(--space-sm);">Selecciona los temas que ya recuerdas con claridad; si alguno genera duda, lo repasaremos en la Sección 02 y 03.</p>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 02: INICIO ==================== -->
+    <section id="sec-02" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Inicio (15 min)</span>
+          <span class="dossier-meta">Situación detonante · Conexión Clase 13 → Clase 14</span>
+        </div>
+        <span class="index-num">02 / 09</span>
+      </div>
+
+      <div class="two-col-sim">
+        <div class="plot-box">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Explorador visual de partida: \(f(x) = x\ln x\)</div>
+          <svg id="svg-inicio" class="plot-svg" viewBox="0 0 640 330" role="img" aria-label="Gráfica interactiva de f(x) = x ln x con recta tangente móvil"></svg>
+          <div class="plot-caption">Desliza el punto \(x_0\) sobre el dominio \((0, 1.8]\) y observa cómo cambia la pendiente \(f'(x_0)\) de la recta tangente dorada.</div>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag">Situación problema</span>
+          <h2 class="subhead-title" style="margin-top: var(--space-sm);">¿Dónde toca fondo la curva del costo neto?</h2>
+          <p style="font-size: 0.95rem;">Un sistema de bombeo industrial ajusta su caudal relativo \(x > 0\). Por debajo del umbral unitario (\(0 < x < 1\)), la eficiencia energética produce un ahorro neto modelado por \(f(x) = x \ln x\) (en miles de unidades monetarias; valores negativos representan ahorro/costo mínimo).</p>
+          <p style="font-size: 0.95rem;">En la <strong>Clase 13</strong> probamos con L’Hôpital que \(\lim_{x\to 0^+} x\ln x = 0\). La curva empieza en \((0,0)\), baja y luego vuelve a subir pasando por \((1,0)\). <strong>¿Cómo hallamos el punto exacto más bajo sin adivinar?</strong></p>
+
+          <div class="field-group" style="margin-top: var(--space-md);">
+            <label class="field-label" for="inicio-x-slider">Punto móvil \(x_0 \in [0.05, 1.75]\)</label>
+            <div class="slider-pair">
+              <input type="range" id="inicio-x-slider" min="0.05" max="1.75" step="0.01" value="0.20" oninput="syncInicioFromSlider(this.value)">
+              <input type="number" id="inicio-x-num" min="0.05" max="1.75" step="0.01" value="0.20" oninput="syncInicioFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="stat-strip" style="margin-top: var(--space-md);">
+            <div class="aside-box" style="padding: var(--space-sm);">
+              <div class="dossier-meta">Valor \(f(x_0)\)</div>
+              <div class="mono-value" id="inicio-fx">-0.322</div>
+            </div>
+            <div class="aside-box" style="padding: var(--space-sm);">
+              <div class="dossier-meta">Pendiente \(f'(x_0)\)</div>
+              <div class="mono-value" id="inicio-dfx">-0.609</div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <div class="field-label">Predicción rápida antes de revelar</div>
+            <div class="choice-grid" id="inicio-choices">
+              <button type="button" class="choice-btn" onclick="checkInicioPrediction('a', this)">A) En \(x = 0.50\), justo a la mitad entre \(0\) y \(1\).</button>
+              <button type="button" class="choice-btn" onclick="checkInicioPrediction('b', this)">B) Donde la tangente es horizontal: \(f'(x) = \ln x + 1 = 0 \implies x = 1/e \approx 0.368\).</button>
+              <button type="button" class="choice-btn" onclick="checkInicioPrediction('c', this)">C) En \(x = 1\), porque ahí la función cruza el eje \(x\).</button>
+            </div>
+            <div id="inicio-feedback" style="margin-top: var(--space-sm); font-size: 0.92rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 03: DESARROLLO MATEMÁTICO ==================== -->
+    <section id="sec-03" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Desarrollo matemático (35 min)</span>
+          <span class="dossier-meta">Definiciones · Teoremas · Representación múltiple</span>
+        </div>
+        <span class="index-num">03 / 09</span>
+      </div>
+
+      <!-- Sub-bloque 3.1: Valores extremos y TVE -->
+      <div class="two-col-asym">
+        <div class="figure-card">
+          <span class="index-num">3.1 · VALORES EXTREMOS Y TEOREMA DEL VALOR EXTREMO</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">Extremos absolutos, locales y el TVE</h2>
+          <p>Sea \(f\) una función con dominio \(D_f\) y \(c \in D_f\):</p>
+          <ul>
+            <li><strong>Máximo absoluto:</strong> \(f(c) \ge f(x)\) para todo \(x \in D_f\). <strong>Mínimo absoluto:</strong> \(f(c) \le f(x)\) para todo \(x \in D_f\).</li>
+            <li><strong>Máximo local:</strong> existe un intervalo abierto \(I\) con \(c \in I \subseteq D_f\) tal que \(f(c) \ge f(x)\) para todo \(x \in I\) (análogamente para mínimo local).</li>
+          </ul>
+          <div class="callout-warm" style="margin: var(--space-md) 0;">
+            <strong>Distinción esencial:</strong> el extremo es el valor de \(y = f(c)\); el número \(c\) indica <em>dónde</em> ocurre. Un extremo en la frontera de un dominio cerrado (como \(x=\pm 2\) en \(|x^2-1|\) sobre \([-2,2]\)) puede ser extremo absoluto sin ser extremo local, pues no cabe un intervalo abierto centrado en él dentro de \(D_f\).
+          </div>
+          <div class="aside-box">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Teorema del Valor Extremo (TVE)</div>
+            <p style="font-size: 0.94rem;">Si \(f\) es <strong>continua</strong> en un <strong>intervalo cerrado \([a, b]\)</strong>, entonces \(f\) alcanza un máximo absoluto y un mínimo absoluto en \([a, b]\): existen \(c, d \in [a, b]\) tales que \(f(c) \le f(x) \le f(d)\) para todo \(x \in [a, b]\).</p>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);"><strong>Método del intervalo cerrado:</strong> (1) Verificar continuidad en \([a,b]\); (2) Hallar números críticos en \((a,b)\); (3) Evaluar \(f\) en críticos y en \(a, b\); (4) Comparar valores.</p>
+          </div>
+        </div>
+
+        <div class="plot-box">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Selector visual de hipótesis y extremos</div>
+          <div class="btn-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-tab" id="tve-btn-1" aria-selected="true" onclick="setTveView('abs')">\(|x^2-1|\) en \([-2,2]\)</button>
+            <button type="button" class="btn btn-secondary btn-tab" id="tve-btn-2" aria-selected="false" onclick="setTveView('open')">Abierto \((0,1)\)</button>
+            <button type="button" class="btn btn-secondary btn-tab" id="tve-btn-3" aria-selected="false" onclick="setTveView('disc')">Discontinua</button>
+          </div>
+          <svg id="svg-tve" class="plot-svg" viewBox="0 0 540 310" role="img" aria-label="Ilustración interactiva del Teorema del Valor Extremo"></svg>
+          <p id="tve-caption" class="plot-caption"></p>
+        </div>
+      </div>
+
+      <!-- Sub-bloque 3.2: Número crítico, Fermat y TVM -->
+      <div class="two-col-asym">
+        <div class="figure-card">
+          <span class="index-num">3.2 · PUNTOS CRÍTICOS, TEOREMA DE FERMAT Y TVM</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">Dónde buscar los extremos: números críticos</h2>
+          <p>Un número \(c \in D_f\) es un <strong>número crítico</strong> de \(f\) si se cumple al menos una de dos condiciones:</p>
+          <p style="font-size: 1.05rem; font-weight: 600; color: var(--secondary);">\[f'(c) = 0 \quad \text{o} \quad f'(c) \text{ no existe.}\]</p>
+          <div class="aside-box" style="margin-bottom: var(--space-md);">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Teorema de Fermat (condición necesaria)</div>
+            <p style="font-size: 0.94rem;">Si \(f\) tiene un máximo o un mínimo local en \(c\) y \(f'(c)\) existe, entonces \(f'(c) = 0\). En consecuencia, todo extremo local ocurre necesariamente en un número crítico.</p>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);"><em>Advertencia:</em> El recíproco es falso. Un número crítico solo señala candidatos donde mirar con cuidado.</p>
+          </div>
+          <div class="aside-box">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Puente teórico: Teorema del Valor Medio (TVM)</div>
+            <p style="font-size: 0.94rem;">Si \(f\) es continua en \([a,b]\) y derivable en \((a,b)\), existe \(c \in (a,b)\) tal que \(f(b) - f(a) = f'(c)(b-a)\). Este teorema garantiza que el signo constante de \(f'\) controla el crecimiento global en todo el intervalo.</p>
+          </div>
+        </div>
+
+        <div class="plot-box">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Tres caras de \(c = 0\) como número crítico</div>
+          <div class="btn-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-tab" id="fermat-btn-1" aria-selected="true" onclick="setFermatView('x2')">\(x^2\) (mínimo, \(f'=0\))</button>
+            <button type="button" class="btn btn-secondary btn-tab" id="fermat-btn-2" aria-selected="false" onclick="setFermatView('abs')">\(|x|\) (mínimo, \(\nexists f'\))</button>
+            <button type="button" class="btn btn-secondary btn-tab" id="fermat-btn-3" aria-selected="false" onclick="setFermatView('x3')">\(x^3\) (sin extremo)</button>
+          </div>
+          <svg id="svg-fermat" class="plot-svg" viewBox="0 0 540 280" role="img" aria-label="Comparación de números críticos en x=0"></svg>
+          <p id="fermat-caption" class="plot-caption"></p>
+        </div>
+      </div>
+
+      <!-- Sub-bloque 3.3: Monotonía y Criterio de la 1a derivada -->
+      <div class="figure-card">
+        <span class="index-num">3.3 · MONOTONÍA Y CRITERIO DE LA PRIMERA DERIVADA</span>
+        <h2 class="section-title" style="margin-top: var(--space-xs);">Signo de \(f'(x)\) e intervalos de crecimiento</h2>
+        <div class="two-col-asym" style="margin-top: var(--space-sm);">
+          <div>
+            <p><strong>Criterio de monotonía:</strong> Sea \(f\) derivable en un intervalo abierto \(I\). Si \(f'(x) > 0\) en \(I\), entonces \(f\) es <em>creciente</em> en \(I\); si \(f'(x) < 0\) en \(I\), entonces \(f\) es <em>decreciente</em> en \(I\).</p>
+            <p><strong>Criterio de la Primera Derivada:</strong> Sea \(c\) un número crítico de \(f\), con \(f\) continua en \(c\) y derivable en un entorno abierto (salvo quizá en \(c\)):</p>
+            <ul>
+              <li>Si \(f'\) cambia de <strong>negativa a positiva</strong> (\(- \to +\)) en \(c\), entonces \(f(c)\) es un <strong>mínimo local</strong>.</li>
+              <li>Si \(f'\) cambia de <strong>positiva a negativa</strong> (\(+ \to -\)) en \(c\), entonces \(f(c)\) es un <strong>máximo local</strong>.</li>
+              <li>Si \(f'\) <strong>no cambia de signo</strong> en \(c\), entonces \(f(c)\) <strong>no es extremo local</strong>.</li>
+            </ul>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cambio de \(f'\) en \(c\)</th>
+                  <th>Comportamiento</th>
+                  <th>Clasificación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-value">\(-\ \longrightarrow\ +\)</td>
+                  <td>Baja, luego sube</td>
+                  <td><span class="tag tag-green">Mínimo local</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-value">\(+\ \longrightarrow\ -\)</td>
+                  <td>Sube, luego baja</td>
+                  <td><span class="tag tag-blue">Máximo local</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-value">\(+\ \longrightarrow\ +\)</td>
+                  <td>Sigue subiendo</td>
+                  <td><span class="tag">Sin extremo</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-value">\(-\ \longrightarrow\ -\)</td>
+                  <td>Sigue bajando</td>
+                  <td><span class="tag">Sin extremo</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-bloque 3.4: Concavidad, puntos de inflexión y Criterio de la 2a derivada -->
+      <div class="two-col-asym">
+        <div class="figure-card">
+          <span class="index-num">3.4 · CONCAVIDAD, INFLEXIÓN Y SEGUNDA DERIVADA</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">La segunda derivada y la curvatura de la gráfica</h2>
+          <p><strong>Criterio de concavidad:</strong> Sea \(f\) dos veces derivable en un intervalo abierto \(I\):</p>
+          <ul>
+            <li>\(f''(x) > 0\) en \(I \implies f'\) es creciente \(\implies\) <strong>cóncava hacia arriba</strong> (la curva queda por <em>encima</em> de sus tangentes: \(f(x) > f(c) + f'(c)(x-c)\)).</li>
+            <li>\(f''(x) < 0\) en \(I \implies f'\) es decreciente \(\implies\) <strong>cóncava hacia abajo</strong> (la curva queda por <em>debajo</em> de sus tangentes).</li>
+          </ul>
+          <p><strong>Punto de inflexión:</strong> \((c, f(c))\) donde \(f\) es continua en \(c\) y la concavidad <strong>cambia de sentido</strong> al pasar por \(c\). Si existe \(f''(c)\), necesariamente \(f''(c) = 0\) (pero \(f''(c)=0\) por sí solo no basta, como ocurre en \(x^4\)).</p>
+          <div class="aside-box">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Criterio de la Segunda Derivada (si \(f'(c) = 0\))</div>
+            <ul style="margin-bottom: 0;">
+              <li>\(f''(c) > 0 \implies\) <strong>mínimo local</strong> en \(c\).</li>
+              <li>\(f''(c) < 0 \implies\) <strong>máximo local</strong> en \(c\).</li>
+              <li>\(f''(c) = 0 \implies\) <strong>el criterio no decide</strong> (volver al signo de \(f'\): casos \(x^4, -x^4, x^3\)).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="plot-box">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">La gráfica frente a sus tangentes y casos límite de \(f''\)</div>
+          <div class="btn-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-tab" id="conc-btn-1" aria-selected="true" onclick="setConcView('tang')">\(x^2\) vs \(\sqrt{x}\)</button>
+            <button type="button" class="btn btn-secondary btn-tab" id="conc-btn-2" aria-selected="false" onclick="setConcView('x4')">\(x^4\) (\(f''(0)=0\))</button>
+            <button type="button" class="btn btn-secondary btn-tab" id="conc-btn-3" aria-selected="false" onclick="setConcView('cbrt')">\(\sqrt[3]{x}\) (inflexión \(\nexists f''\))</button>
+          </div>
+          <svg id="svg-conc" class="plot-svg" viewBox="0 0 540 280" role="img" aria-label="Gráfica de concavidad frente a rectas tangentes"></svg>
+          <p id="conc-caption" class="plot-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 04: EJEMPLOS Y PRÁCTICA ==================== -->
+    <section id="sec-04" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Ejemplos y práctica</span>
+          <span class="dossier-meta">2 ejemplos resueltos · 2 actividades guiadas</span>
+        </div>
+        <span class="index-num">04 / 09</span>
+      </div>
+
+      <!-- Ejemplo resuelto 1 -->
+      <div class="figure-card">
+        <div class="two-col-asym">
+          <div>
+            <span class="tag">Ejemplo resuelto 1 · Intervalo cerrado y cúspide</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">\(f(x) = 2x - 3x^{2/3}\) en \([-1, 3]\)</h2>
+            <p>Halle los valores máximo y mínimo absolutos y locales de \(f(x) = 2x - 3\sqrt[3]{x^2}\) en el intervalo cerrado \([-1, 3]\).</p>
+            <ol>
+              <li><strong>Continuidad (TVE):</strong> \(x\) y \(\sqrt[3]{x^2}\) son continuas en todo \(\mathbb{R}\), luego \(f\) es continua en \([-1, 3]\) y el TVE garantiza extremos absolutos.</li>
+              <li><strong>Primera derivada y números críticos:</strong>
+                \[f'(x) = 2 - 3 \cdot \frac{2}{3} x^{-1/3} = 2 - \frac{2}{\sqrt[3]{x}} = 2\left(\frac{\sqrt[3]{x} - 1}{\sqrt[3]{x}}\right).\]
+                Observamos <strong>dos</strong> números críticos en \((-1, 3)\): \(x = 1\) (donde \(f'(1)=0\)) y \(x = 0\) (donde \(f'(0)\) no existe: cúspide).</li>
+              <li><strong>Signo de \(f'\) y clasificación local:</strong> Para \(x \in (-1,0)\), \(\sqrt[3]{x} < 0 \implies f'(x) > 0\) (crece); para \(x \in (0,1)\), \(0 < \sqrt[3]{x} < 1 \implies f'(x) < 0\) (decrece); para \(x \in (1,3)\), \(\sqrt[3]{x} > 1 \implies f'(x) > 0\) (crece).</li>
+            </ol>
+            <div class="table-wrap" style="margin-top: var(--space-sm);">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Punto \(x\)</th>
+                    <th>Motivo</th>
+                    <th class="num-col">\(f(x)\)</th>
+                    <th>Conclusión</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono-value">\(-1\)</td>
+                    <td>Frontera izquierda</td>
+                    <td class="num-col">\(2(-1)-3(1) = -5\)</td>
+                    <td><span class="tag tag-red">Mínimo absoluto</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono-value">\(0\)</td>
+                    <td>Crítico (\(\nexists f'(0)\))</td>
+                    <td class="num-col">\(0\)</td>
+                    <td><span class="tag tag-blue">Máximo absoluto (y local)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono-value">\(1\)</td>
+                    <td>Crítico (\(f'(1)=0\))</td>
+                    <td class="num-col">\(2 - 3 = -1\)</td>
+                    <td><span class="tag tag-green">Mínimo local</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono-value">\(3\)</td>
+                    <td>Frontera derecha</td>
+                    <td class="num-col">\(6 - 3\sqrt[3]{9} \approx -0.24\)</td>
+                    <td>No es extremo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="plot-box">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Gráfica anotada: \(f(x) = 2x - 3x^{2/3}\) en \([-1,3]\)</div>
+            <svg id="svg-ex1" class="plot-svg" viewBox="0 0 500 340" role="img" aria-label="Gráfica de 2x - 3x^(2/3) mostrando cúspide en (0,0) y mínimo absoluto en (-1,-5)"></svg>
+            <div class="sign-strip" aria-label="Signos de f prima en Ejemplo 1">
+              <div class="sign-seg sign-pos" style="flex: 1;">\((-1,0)\): \(f'>0\ \nearrow\)</div>
+              <div class="sign-seg sign-neg" style="flex: 1;">\((0,1)\): \(f'<0\ \searrow\)</div>
+              <div class="sign-seg sign-pos" style="flex: 2;">\((1,3)\): \(f'>0\ \nearrow\)</div>
+            </div>
+            <p class="plot-caption">Nota clave: el máximo absoluto ocurre justamente en la cúspide \(x=0\), donde \(f'(0)\) no existe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplo resuelto 2 -->
+      <div class="figure-card">
+        <div class="two-col-asym">
+          <div>
+            <span class="tag tag-blue">Ejemplo resuelto 2 · Monotonía, extremos y pendiente máxima</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">\(f(x) = x - x^3\) en \(\mathbb{R}\)</h2>
+            <p>1) Halle los extremos locales de \(f\) y determine si son absolutos. 2) ¿En qué punto de la gráfica es máxima la pendiente \(s(x) = f'(x)\)?</p>
+            <ol>
+              <li><strong>Primera derivada:</strong> \(f'(x) = 1 - 3x^2 = 0 \iff x = \pm \frac{1}{\sqrt{3}} \approx \pm 0.577\).</li>
+              <li><strong>Monotonía y extremos locales:</strong> \(f'(x) > 0\) en \(\left(-\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\) y \(f'(x) < 0\) fuera de ese intervalo. Luego hay <strong>mínimo local</strong> en \(\left(-\frac{1}{\sqrt{3}}, -\frac{2}{3\sqrt{3}}\right)\) y <strong>máximo local</strong> en \(\left(\frac{1}{\sqrt{3}}, \frac{2}{3\sqrt{3}}\right)\). No son absolutos porque \(\lim_{x\to -\infty} f(x) = +\infty\) y \(\lim_{x\to +\infty} f(x) = -\infty\).</li>
+              <li><strong>Máxima pendiente e inflexión:</strong> La pendiente es \(s(x) = 1 - 3x^2\). Su derivada es \(s'(x) = f''(x) = -6x\). Como \(f''(x) > 0\) para \(x < 0\) y \(f''(x) < 0\) para \(x > 0\), la curva cambia de cóncava hacia arriba a cóncava hacia abajo en el <strong>punto de inflexión \((0,0)\)</strong>, donde la pendiente alcanza su máximo absoluto \(s(0) = 1\) (recta tangente \(y = x\)).</li>
+            </ol>
+          </div>
+
+          <div class="plot-box">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Curva \(f(x)=x-x^3\) (petróleo) y pendiente \(s(x)=1-3x^2\) (dorado)</div>
+            <svg id="svg-ex2" class="plot-svg" viewBox="0 0 500 320" role="img" aria-label="Gráfica de f(x)=x-x^3 y su derivada f'(x)=1-3x^2"></svg>
+            <div class="sign-strip" aria-label="Concavidad de x - x^3">
+              <div class="sign-seg sign-up" style="flex: 1;">\((-\infty,0)\): \(f''>0\) (cóncava \(\cup\))</div>
+              <div class="sign-seg sign-down" style="flex: 1;">\((0,\infty)\): \(f''<0\) (cóncava \(\cap\))</div>
+            </div>
+            <p class="plot-caption">En el punto de inflexión \((0,0)\), la pendiente \(s(x)=f'(x)\) alcanza su cúspide \(s(0)=1\).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividades prácticas para los alumnos -->
+      <div class="card-grid">
+        <!-- Actividad A -->
+        <div class="figure-card">
+          <span class="tag tag-green">Actividad práctica A · Para resolver en clase</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Cúspide e inflexión en \(f(x) = x^{5/3} - 5x^{2/3}\)</h3>
+          <p style="font-size: 0.94rem;">Dada \(f(x) = x\sqrt[3]{x^2} - 5\sqrt[3]{x^2}\), calcula sus números críticos y responde:</p>
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <label class="field-label" for="act-a-select">¿Qué ocurre exactamente en \(x = 0\)?</label>
+            <select id="act-a-select" onchange="evaluateActivityA(this.value)">
+              <option value="">Selecciona una conclusión...</option>
+              <option value="opt1">Es un punto de inflexión porque f''(0) no existe.</option>
+              <option value="opt2">Es un máximo local (cúspide), y NO es punto de inflexión porque f'' no cambia de signo en 0.</option>
+              <option value="opt3">Es un mínimo local porque f(0) = 0.</option>
+            </select>
+          </div>
+          <div id="act-a-feedback" style="margin-top: var(--space-sm); font-size: 0.92rem;"></div>
+
+          <details class="step-reveal">
+            <summary>Ver solución de referencia y justificación didáctica</summary>
+            <p style="font-size: 0.92rem;"><strong>1. Números críticos:</strong> \(f'(x) = \frac{5}{3}x^{2/3} - \frac{10}{3}x^{-1/3} = \frac{5(x-2)}{3\sqrt[3]{x}}\). Así, \(f'(2)=0\) y \(f'(0)\) no existe.</p>
+            <p style="font-size: 0.92rem;"><strong>2. Monotonía:</strong> \(f'>0\) en \((-\infty,0)\) y \((2,\infty)\); \(f'<0\) en \((0,2)\). Por tanto, \((0,0)\) es <strong>máximo local</strong> y \((2, -3\sqrt[3]{4})\) es <strong>mínimo local</strong>. No hay extremos absolutos.</p>
+            <p style="font-size: 0.92rem;"><strong>3. Segunda derivada y concavidad:</strong> \(f''(x) = \frac{10}{9}x^{-1/3} + \frac{10}{9}x^{-4/3} = \frac{10(x+1)}{9x^{4/3}}\). Como \(x^{4/3} > 0\) para todo \(x \neq 0\), el signo de \(f''\) coincide con el de \(x+1\): negativa en \((-\infty,-1)\) y positiva en \((-1,0)\cup(0,\infty)\). El único punto de inflexión es \((-1, -6)\); en \(x=0\) la concavidad es hacia arriba a ambos lados.</p>
+            <div class="aside-box" style="margin-top: var(--space-xs); padding: var(--space-sm);">
+              <strong>Justificación didáctica:</strong> Esta actividad rompe el mito de que «donde falla \(f''\) hay inflexión» y refuerza la factorización con exponentes negativos.
+            </div>
+          </details>
+        </div>
+
+        <!-- Actividad B -->
+        <div class="figure-card">
+          <span class="tag tag-green">Actividad práctica B · Para resolver en clase</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Polinomio \(f(x) = x^4 - 4x^3\) en \(\mathbb{R}\) y en \([-1, 5]\)</h3>
+          <p style="font-size: 0.94rem;">Analiza \(f'(x) = 4x^2(x-3)\) y \(f''(x) = 12x(x-2)\), luego responde:</p>
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <label class="field-label" for="act-b-select">¿Cuál es el mínimo y el máximo absoluto de \(f\) en \([-1, 5]\)?</label>
+            <select id="act-b-select" onchange="evaluateActivityB(this.value)">
+              <option value="">Selecciona una pareja (mín, máx)...</option>
+              <option value="opt1">Mínimo = 0 (en x=0), Máximo = 5 (en x=-1).</option>
+              <option value="opt2">Mínimo = -27 (en x=3), Máximo = 125 (en x=5).</option>
+              <option value="opt3">Mínimo = -16 (en x=2), Máximo = 125 (en x=5).</option>
+            </select>
+          </div>
+          <div id="act-b-feedback" style="margin-top: var(--space-sm); font-size: 0.92rem;"></div>
+
+          <details class="step-reveal">
+            <summary>Ver solución de referencia y justificación didáctica</summary>
+            <p style="font-size: 0.92rem;"><strong>1. Números críticos:</strong> \(f'(x) = 4x^2(x-3) = 0 \implies x=0,\ x=3\).</p>
+            <p style="font-size: 0.92rem;"><strong>2. Clasificación:</strong> \(f'(x) < 0\) en \((-\infty,0)\) y en \((0,3)\); \(f'(x) > 0\) en \((3,\infty)\). En \(x=0\) no cambia de signo (no es extremo); en \(x=3\) hay mínimo local y absoluto global \(f(3) = 81 - 108 = -27\).</p>
+            <p style="font-size: 0.92rem;"><strong>3. Inflexiones e intervalo \([-1,5]\):</strong> \(f''(x) = 12x(x-2)\) cambia de signo en \(x=0\) y \(x=2\): inflexiones en \((0,0)\) y \((2,-16)\). En \([-1,5]\): \(f(-1)=5\), \(f(0)=0\), \(f(3)=-27\), \(f(5)=125\).</p>
+            <div class="aside-box" style="margin-top: var(--space-xs); padding: var(--space-sm);">
+              <strong>Justificación didáctica:</strong> Muestra por qué falla el Criterio de la 2.ª Derivada en \(x=0\) (\(f''(0)=0\)) y cómo el Criterio de la 1.ª Derivada resuelve la duda de inmediato.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 05: SIMULADOR INTERACTIVO ==================== -->
+    <section id="sec-05" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Exploración con simuladores (25 min)</span>
+          <span class="dossier-meta">Laboratorio sincronizado de \(f\), \(f'\) y \(f''\)</span>
+        </div>
+        <span class="index-num">05 / 09</span>
+      </div>
+
+      <div class="two-col-sim">
+        <!-- Visor gráfico sincronizado -->
+        <div class="plot-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs);">
+            <div class="dossier-meta" id="sim-fn-title">Función activa: f(x) = x³ - a·x</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8rem;" onclick="jumpToSpecialPoint('crit')">Ir a crítico</button>
+              <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8rem;" onclick="jumpToSpecialPoint('infl')">Ir a inflexión</button>
+            </div>
+          </div>
+
+          <svg id="svg-sim-f" class="plot-svg" viewBox="0 0 640 270" role="img" aria-label="Simulador de la función f(x) con recta tangente y concavidad"></svg>
+          <div class="dossier-meta" style="margin: var(--space-sm) 0 var(--space-xs);">Panel sincronizado de derivadas: \(f'(x)\) (petróleo) y \(f''(x)\) (ladrillo)</div>
+          <svg id="svg-sim-df" class="plot-svg plot-svg-compact" viewBox="0 0 640 185" role="img" aria-label="Gráfica sincronizada de primera y segunda derivada"></svg>
+
+          <div style="margin-top: var(--space-sm);">
+            <div class="dossier-meta">Lectura numérica en tiempo real para \(x_0 = \) <span id="sim-x0-badge" class="mono-value">0.80</span></div>
+            <div class="stat-strip" style="margin-top: var(--space-xs);">
+              <div class="aside-box" style="padding: var(--space-sm);">
+                <div class="dossier-meta">\(f(x_0)\)</div>
+                <div class="mono-value" id="sim-val-f">0.000</div>
+              </div>
+              <div class="aside-box" style="padding: var(--space-sm);">
+                <div class="dossier-meta">\(f'(x_0)\) · Monotonía</div>
+                <div class="mono-value" id="sim-val-df">0.000</div>
+              </div>
+              <div class="aside-box" style="padding: var(--space-sm);">
+                <div class="dossier-meta">\(f''(x_0)\) · Concavidad</div>
+                <div class="mono-value" id="sim-val-ddf">0.000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de control y protocolo Predecir-Observar-Justificar -->
+        <div class="figure-card">
+          <h2 class="subhead-title">Controles del laboratorio</h2>
+          <div style="display: grid; gap: var(--space-md); margin-top: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="sim-preset">Familia de función</label>
+              <select id="sim-preset" onchange="setSimPreset(this.value)">
+                <option value="cubica">Cúbica: f(x) = x³ - a·x</option>
+                <option value="cuartica">Cuártica: f(x) = x⁴ - a·x³</option>
+                <option value="cuspide">Cúspide: f(x) = a·x - 3·x^(2/3)</option>
+                <option value="xlnx">Logarítmica: f(x) = x·ln(x) + a·x</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-param-slider">Parámetro \(a\) (<span id="sim-param-desc">controla extremos locales</span>)</label>
+              <div class="slider-pair">
+                <input type="range" id="sim-param-slider" min="-3" max="4" step="0.25" value="3" oninput="syncParamFromSlider(this.value)">
+                <input type="number" id="sim-param-num" min="-3" max="4" step="0.25" value="3" oninput="syncParamFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-x-slider">Punto de inspección \(x_0\)</label>
+              <div class="slider-pair">
+                <input type="range" id="sim-x-slider" min="-2.4" max="2.4" step="0.05" value="0.6" oninput="syncSimXFromSlider(this.value)">
+                <input type="number" id="sim-x-num" min="-2.4" max="2.4" step="0.05" value="0.6" oninput="syncSimXFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="sim-toggle-tangent" aria-pressed="true" onclick="toggleSimLayer('tangent')">Tangente: Sí</button>
+              <button type="button" class="btn btn-secondary" id="sim-toggle-concavity" aria-pressed="true" onclick="toggleSimLayer('concavity')">Concavidad: Sí</button>
+            </div>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid var(--outline-variant); margin: var(--space-lg) 0;">
+
+          <div>
+            <span class="tag">Ciclo Predecir → Observar → Justificar</span>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Antes de mirar el signo calculado, predice el comportamiento en el punto actual \(x_0\):</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="sim-pred-mono">Monotonía</label>
+                <select id="sim-pred-mono">
+                  <option value="">Elige...</option>
+                  <option value="creciente">Creciente (f' &gt; 0)</option>
+                  <option value="decreciente">Decreciente (f' &lt; 0)</option>
+                  <option value="critico">Crítico / Horizontal</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sim-pred-conc">Concavidad</label>
+                <select id="sim-pred-conc">
+                  <option value="">Elige...</option>
+                  <option value="arriba">Cóncava arriba (f'' &gt; 0)</option>
+                  <option value="abajo">Cóncava abajo (f'' &lt; 0)</option>
+                  <option value="inflexion">Cambio / f'' = 0</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-top: var(--space-sm);">
+              <label class="field-label" for="sim-justification">Justificación matemática (se guarda en la sesión)</label>
+              <textarea id="sim-justification" placeholder="Ej.: Como f'(x₀) > 0 la curva sube y como f''(x₀) < 0 queda debajo de la tangente..." oninput="saveSimNote(this.value)"></textarea>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="verifySimPrediction()">Comprobar predicción</button>
+            </div>
+            <div id="sim-pred-feedback" style="margin-top: var(--space-sm); font-size: 0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 06: DIFICULTADES DE APRENDIZAJE ==================== -->
+    <section id="sec-06" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Dificultades de aprendizaje</span>
+          <span class="dossier-meta">Errores frecuentes · Contraejemplos · Diálogo socrático</span>
+        </div>
+        <span class="index-num">06 / 09</span>
+      </div>
+
+      <div class="card-grid">
+        <!-- Error 1 -->
+        <div class="figure-card">
+          <span class="tag tag-red">Confusión 01</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">«Todo punto donde \(f'(c)=0\) es máximo o mínimo»</h3>
+          <p style="font-size: 0.93rem;"><strong>Por qué ocurre:</strong> se invierte el Teorema de Fermat, confundiendo condición necesaria con suficiente.</p>
+          <p style="font-size: 0.93rem;"><strong>Contraejemplo:</strong> \(f(x) = x^3\) en \(c=0\). Tiene \(f'(0)=0\), pero \(f'(x) = 3x^2 > 0\) tanto antes como después de \(0\): la función crece en todo \(\mathbb{R}\) y \((0,0)\) es punto de inflexión, no extremo.</p>
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <div class="dossier-meta">Preguntas socráticas</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">«Si un automóvil frena un instante hasta velocidad \(0\) y luego vuelve a acelerar en la misma dirección, ¿cambió de sentido su recorrido?»</p>
+          </div>
+        </div>
+
+        <!-- Error 2 -->
+        <div class="figure-card">
+          <span class="tag tag-red">Confusión 02</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">«Ignorar los puntos donde \(f'(c)\) no existe»</h3>
+          <p style="font-size: 0.93rem;"><strong>Por qué ocurre:</strong> los estudiantes resuelven únicamente la ecuación \(f'(x)=0\) y olvidan el denominador o las cúspides.</p>
+          <p style="font-size: 0.93rem;"><strong>Contraejemplo:</strong> \(f(x) = |x|\) en \(0\) y \(f(x) = 2x - 3x^{2/3}\) en \([-1,3]\), cuyo <em>máximo absoluto</em> ocurre en la cúspide \((0,0)\) donde \(f'(0)\) no existe.</p>
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <div class="dossier-meta">Preguntas socráticas</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">«La cima puntiaguda de una carpa tiene una esquina sin tangente única; ¿deja por ello de ser el punto más alto?»</p>
+          </div>
+        </div>
+
+        <!-- Error 3 -->
+        <div class="figure-card">
+          <span class="tag tag-red">Confusión 03</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">«\(f''(c)=0\) implica punto de inflexión»</h3>
+          <p style="font-size: 0.93rem;"><strong>Por qué ocurre:</strong> se busca solo dónde se anula \(f''\) sin comprobar el cambio de signo alrededor de \(c\).</p>
+          <p style="font-size: 0.93rem;"><strong>Contraejemplos:</strong> En \(f(x)=x^4\), \(f''(0)=0\) pero \(f''(x)=12x^2>0\) a ambos lados (mínimo, sin inflexión). Al revés, en \(f(x)=\sqrt[3]{x}\), \(f''(0)\) no existe y sí hay inflexión.</p>
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <div class="dossier-meta">Preguntas socráticas</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">«¿Qué define a un punto de inflexión: que \(f''(c)\) sea cero, o que la curvatura pase de \(\cup\) a \(\cap\) (o viceversa)?»</p>
+          </div>
+        </div>
+
+        <!-- Error 4 -->
+        <div class="figure-card">
+          <span class="tag tag-red">Confusión 04</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">«Unir intervalos disjuntos de monotonía»</h3>
+          <p style="font-size: 0.93rem;"><strong>Por qué ocurre:</strong> al ver \(f'(x)<0\) en todo \(D_f\), se concluye que \(f\) decrece en la unión de intervalos separados por asíntotas.</p>
+          <p style="font-size: 0.93rem;"><strong>Contraejemplo:</strong> \(f(x) = 1/x\) tiene \(f'(x) = -1/x^2 < 0\). Decrece en \((-\infty,0)\) y decrece en \((0,\infty)\), pero no en la unión, pues \(-1 < 1\) y sin embargo \(f(-1) = -1 < f(1) = 1\).</p>
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <div class="dossier-meta">Preguntas socráticas</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">«¿En qué hipótesis del Teorema del Valor Medio falla \(1/x\) si tomamos el intervalo \([-1, 1]\)?»</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 07: CIERRE Y EVALUACIÓN ==================== -->
+    <section id="sec-07" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07 · Cierre y evaluación (15 min)</span>
+          <span class="dossier-meta">Síntesis conceptual · 2 retos de cierre · Rúbrica</span>
+        </div>
+        <span class="index-num">07 / 09</span>
+      </div>
+
+      <!-- Síntesis conceptual -->
+      <div class="figure-card">
+        <span class="index-num">SÍNTESIS DE LA SESIÓN</span>
+        <h2 class="section-title" style="margin-top: var(--space-xs);">Mapa de decisión analítica: de \(f\) a la forma de la curva</h2>
+        <div class="stat-strip" style="margin-top: var(--space-md);">
+          <div class="aside-box">
+            <div class="dossier-meta">Nivel 0 · Dominio y TVE</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Identificar \(D_f\), asíntotas y verificar continuidad en \([a,b]\) si el intervalo es cerrado.</p>
+          </div>
+          <div class="aside-box">
+            <div class="dossier-meta">Nivel 1 · \(f'(x)\)</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Hallar \(f'=0\) y \(\nexists f'\). Estudiar signo por intervalo \(\implies\) monotonía y extremos locales.</p>
+          </div>
+          <div class="aside-box">
+            <div class="dossier-meta">Nivel 2 · \(f''(x)\)</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Estudiar signo de \(f''\) \(\implies\) concavidad, puntos de inflexión y test rápido si \(f'(c)=0\).</p>
+          </div>
+          <div class="aside-box">
+            <div class="dossier-meta">Nivel 3 · Síntesis global</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Comparar valores en críticos y fronteras \([a,b]\) o límites al infinito para extremos absolutos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retos de cierre -->
+      <div class="two-col-asym">
+        <!-- Reto 1 -->
+        <div class="figure-card">
+          <span class="tag">Reto 1 de cierre · Clase 14</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">¿Cuántas raíces reales tiene \(x^3 - 3x + c = 0\) según \(c\)?</h3>
+          <p style="font-size: 0.94rem;">Reescribimos la ecuación como \(x^3 - 3x = -c\). Manipula \(c\) para ver cómo la recta \(y = -c\) corta a \(g(x) = x^3 - 3x\):</p>
+
+          <div class="field-group" style="margin: var(--space-sm) 0;">
+            <label class="field-label" for="reto1-c-slider">Parámetro \(c \in [-3.5, 3.5]\)</label>
+            <div class="slider-pair">
+              <input type="range" id="reto1-c-slider" min="-3.5" max="3.5" step="0.1" value="0" oninput="syncReto1FromSlider(this.value)">
+              <input type="number" id="reto1-c-num" min="-3.5" max="3.5" step="0.1" value="0" oninput="syncReto1FromNumber(this.value)">
+            </div>
+          </div>
+
+          <svg id="svg-reto1" class="plot-svg plot-svg-compact" viewBox="0 0 500 240" role="img" aria-label="Intersección de x^3 - 3x con la recta horizontal y = -c"></svg>
+          <div id="reto1-status" class="callout-positive" style="margin-top: var(--space-sm); font-size: 0.92rem;"></div>
+
+          <details class="step-reveal">
+            <summary>Solución analítica explicada (Monotonía + TVE + TVI)</summary>
+            <p style="font-size: 0.92rem;">Sea \(g(x) = x^3 - 3x\). Su derivada es \(g'(x) = 3(x^2 - 1)\), con críticos \(x = -1\) y \(x = 1\). La función crece en \((-\infty,-1)\) hasta un máximo local \(g(-1)=2\), decrece en \((-1,1)\) hasta un mínimo local \(g(1)=-2\), y vuelve a crecer en \((1,\infty)\).</p>
+            <ul>
+              <li><strong>Si \(|c| > 2\)</strong> (es decir, \(-c > 2\) o \(-c < -2\)): la recta \(y=-c\) corta una sola rama monótona. Por el Teorema del Valor Intermedio (TVI) y la monotonía estricta en esa rama, hay <strong>exactamente 1 raíz real</strong>.</li>
+              <li><strong>Si \(c = 2\) o \(c = -2\):</strong> \(y=-c\) es tangente a uno de los extremos locales y corta la otra rama, dando <strong>2 raíces reales distintas</strong>.</li>
+              <li><strong>Si \(-2 < c < 2\):</strong> \(y=-c\) queda entre \(-2\) y \(2\), cortando una vez cada una de las tres ramas monótonas \(\implies\) <strong>3 raíces reales distintas</strong>.</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- Reto 2 -->
+        <div class="figure-card">
+          <span class="tag tag-blue">Reto 2 de cierre · Desigualdad por concavidad</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Demuestre que \(e^x \ge 1 + x\) para todo \(x \in \mathbb{R}\)</h3>
+          <p style="font-size: 0.94rem;">Además: ¿cuándo vale la igualdad? ¿Qué desigualdad análoga se deduce para \(\ln t\) cuando \(t > 0\)?</p>
+
+          <svg id="svg-reto2" class="plot-svg plot-svg-compact" viewBox="0 0 500 220" role="img" aria-label="Gráfica de y = e^x sobre su recta tangente y = 1 + x en x = 0"></svg>
+
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <label class="field-label" for="reto2-select">Argumento principal que valida la desigualdad</label>
+            <select id="reto2-select" onchange="evaluateReto2(this.value)">
+              <option value="">Selecciona la justificación correcta...</option>
+              <option value="opt1">Porque e^x crece más rápido que cualquier polinomio cuando x tiende a infinito.</option>
+              <option value="opt2">Porque f(x)=e^x tiene f''(x)=e^x > 0 (cóncava hacia arriba) y y=1+x es su tangente en x=0; la curva queda por encima de toda tangente, con igualdad solo en x=0.</option>
+              <option value="opt3">Porque al derivar ambos lados se obtiene e^x ≥ 1, que es cierto en todo R.</option>
+            </select>
+          </div>
+          <div id="reto2-feedback" style="margin-top: var(--space-sm); font-size: 0.92rem;"></div>
+
+          <details class="step-reveal">
+            <summary>Ver demostración completa y corolario para \(\ln t\)</summary>
+            <p style="font-size: 0.92rem;"><strong>Método 1 (Concavidad y tangentes):</strong> \(f(x)=e^x\) cumple \(f'(0)=1\) y \(f(0)=1\), por lo que \(y=1+x\) es la tangente en \(x=0\). Como \(f''(x)=e^x > 0\) en todo \(\mathbb{R}\), \(f\) es estrictamente cóncava hacia arriba y queda por encima de su tangente: \(e^x > 1 + x\) para \(x \neq 0\), con igualdad únicamente si \(x = 0\).</p>
+            <p style="font-size: 0.92rem;"><strong>Método 2 (Extremo absoluto):</strong> \(h(x) = e^x - 1 - x \implies h'(x) = e^x - 1 = 0 \iff x=0\). Como \(h'<0\) si \(x<0\) y \(h'>0\) si \(x>0\), \(h(0)=0\) es el mínimo absoluto de \(h\).</p>
+            <p style="font-size: 0.92rem;"><strong>Corolario logarítmico:</strong> haciendo \(x = \ln t\) (o \(t = e^x\) con \(t > 0\)), o directamente usando que \(g(t)=\ln t\) es cóncava hacia abajo (\(g''(t)=-1/t^2 < 0\)) con tangente \(y = t - 1\) en \(t = 1\), se deduce \(\ln t \le t - 1\) para todo \(t > 0\), con igualdad solo en \(t = 1\).</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Rúbrica de evaluación -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio de evaluación</th>
+              <th>Logrado destacado (4)</th>
+              <th>Logrado (3)</th>
+              <th>En proceso (2)</th>
+              <th>Inicial (1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Hipótesis de teoremas (TVE, Fermat, TVM)</strong></td>
+              <td>Verifica continuidad y apertura/cierre del intervalo explícitamente antes de aplicar cada criterio.</td>
+              <td>Verifica continuidad en intervalos cerrados, aunque omite justificar algún detalle lateral.</td>
+              <td>Aplica el algoritmo mecánicamente sin comprobar si se cumplen las hipótesis.</td>
+              <td>Confunde condiciones necesarias con suficientes o aplica TVE en abiertos.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Puntos críticos completos</strong></td>
+              <td>Identifica tanto \(f'(c)=0\) como puntos donde \(\nexists f'(c)\) dentro del dominio.</td>
+              <td>Halla todos los \(f'(c)=0\) y la mayoría de puntos singulares en casos estándar.</td>
+              <td>Solo resuelve \(f'(c)=0\), omitiendo cúspides o denominadores nulos.</td>
+              <td>Deriva incorrectamente o confunde ceros de \(f\) con ceros de \(f'\).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Signos de \(f'\) y \(f''\)</strong></td>
+              <td>Construye tablas de signos precisas, respeta discontinuidades y clasifica extremos e inflexiones sin error.</td>
+              <td>Determina correctamente monotonía y concavidad con leves imprecisiones de notación.</td>
+              <td>Asume que \(f''(c)=0\) implica inflexión o mezcla signos de \(f'\) con \(f''\).</td>
+              <td>No logra relacionar el signo de las derivadas con la forma de la gráfica.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Argumentación integrada</strong></td>
+              <td>Articula el lenguaje algebraico, la gráfica y los valores numéricos en conclusiones claras y rigurosas.</td>
+              <td>Explica adecuadamente sus resultados apoyándose en la gráfica.</td>
+              <td>Presenta cálculos aislados sin redactar la conclusión matemática.</td>
+              <td>Respuestas sin justificación o contradictorias con la gráfica.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 08: GUÍA PARA EL DOCENTE ==================== -->
+    <section id="sec-08" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">08 · Guía para el docente</span>
+          <span class="dossier-meta">Plan de 90 minutos · Herbert Bolívar Vásquez</span>
+        </div>
+        <span class="index-num">08 / 09</span>
+      </div>
+
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <h2 class="section-title">Cronograma detallado de la sesión (90 min)</h2>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">Distribución temporal proporcional y control de ritmo en aula.</p>
+          </div>
+          <div class="btn-row">
+            <span class="tag tag-blue" id="timer-display" style="font-size: 0.95rem; padding: 0.45rem 0.85rem;">90:00</span>
+            <button type="button" class="btn btn-primary" id="timer-toggle-btn" onclick="toggleClassTimer()">Iniciar cronómetro</button>
+            <button type="button" class="btn btn-secondary" onclick="resetClassTimer(this)">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="timeline-bar" aria-label="Distribución de 90 minutos">
+          <div class="timeline-seg tl-1">Inicio<br>15 min (0–15)</div>
+          <div class="timeline-seg tl-2">Desarrollo matemático<br>35 min (15–50)</div>
+          <div class="timeline-seg tl-3">Simulador y práctica<br>25 min (50–75)</div>
+          <div class="timeline-seg tl-4">Cierre y eval.<br>15 min (75–90)</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bloque y tiempo</th>
+                <th>Actividad docente y estudiantil</th>
+                <th>Preguntas clave para el aula</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Inicio</strong><br><span class="mono-value">00 – 15 min (15')</span></td>
+                <td>Retomar el Ejercicio 1 pendiente de la Clase 13 (\(y = x\ln x\)). Manipular el explorador de la Sección 02 en proyección y recoger hipótesis sobre el punto más bajo.</td>
+                <td>«¿Cómo sabemos que ese punto es realmente el mínimo y no sigue bajando? ¿Qué dirección tiene la tangente exactamente en el fondo del valle?»</td>
+              </tr>
+              <tr>
+                <td><strong>2. Desarrollo</strong><br><span class="mono-value">15 – 50 min (35')</span></td>
+                <td>(10') TVE y contraejemplos visuales en \((0,1)\) y discontinuidades.<br>(10') Definición de puntos críticos y Teorema de Fermat (\(x^2, |x|, x^3\)).<br>(15') Monotonía (1.ª derivada), concavidad, posición frente a tangentes e inflexión (2.ª derivada).</td>
+                <td>«¿Por qué el TVE exige tanto continuidad como intervalo cerrado? Si \(f'(c)=0\), ¿garantiza eso un extremo? ¿Qué ocurre cuando \(f'(c)\) no existe?»</td>
+              </tr>
+              <tr>
+                <td><strong>3. Simulador y práctica</strong><br><span class="mono-value">50 – 75 min (25')</span></td>
+                <td>(10') Desarrollo guiado de \(2x-3x^{2/3}\) y \(x-x^3\).<br>(15') Trabajo en duplas con el simulador (Sección 05) y Actividades A y B bajo el ciclo Predecir–Observar–Justificar.</td>
+                <td>«Al variar el parámetro \(a\) en \(x^3-ax\), ¿en qué valor de \(a\) desaparecen los extremos locales? En \(x^{5/3}-5x^{2/3}\), ¿por qué \(x=0\) no es inflexión?»</td>
+              </tr>
+              <tr>
+                <td><strong>4. Cierre y evaluación</strong><br><span class="mono-value">75 – 90 min (15')</span></td>
+                <td>(3') Síntesis en mapa de 4 niveles.<br>(8') Discusión plenaria de Reto 1 (\(x^3-3x+c=0\)) y Reto 2 (\(e^x \ge 1+x\)).<br>(4') Verificación formativa con rúbrica.</td>
+                <td>«¿Cómo permite el Teorema de la gráfica frente a sus tangentes demostrar desigualdades sin resolver ecuaciones trascendentes?»</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <span class="index-num">FUNDAMENTACIÓN DE LAS DECISIONES DIDÁCTICAS</span>
+        <h3 class="subhead-title" style="margin-top: var(--space-xs);">Por qué esta secuencia y diseño interactivo</h3>
+        <div class="card-grid" style="margin-top: var(--space-sm);">
+          <div class="aside-box">
+            <strong>1. Continuidad inter-sesión (Aprendizaje significativo):</strong>
+            <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Abrir con \(x\ln x\) de la Clase 13 evita presentar las derivadas de orden superior como un tema aislado; transforma una pregunta gráfica previa en motor de toda la sesión.</p>
+          </div>
+          <div class="aside-box">
+            <strong>2. Articulación de registros semióticos (Duval):</strong>
+            <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Cada concepto conecta simultáneamente la expresión algebraica (\(f, f', f''\)), la tabla numérica de signos y la curva con su tangente móvil.</p>
+          </div>
+          <div class="aside-box">
+            <strong>3. Contraejemplos antes que mecanización:</strong>
+            <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Exponer tempranamente \(x^3\), \(|x|\), \(x^4\) y \(\sqrt[3]{x}\) previene la sobregeneralización de «\(f'=0 \iff\) extremo» y «\(f''=0 \iff\) inflexión».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 09: FUENTES Y DECLARACIÓN DE IA ==================== -->
+    <section id="sec-09" class="section-block reveal-on-scroll">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">09 · Fuentes y declaración de IA</span>
+          <span class="dossier-meta">Referencias bibliográficas · Transparencia académica</span>
+        </div>
+        <span class="index-num">09 / 09</span>
+      </div>
+
+      <div class="two-col-asym">
+        <div class="figure-card">
+          <h2 class="subhead-title">Fuentes bibliográficas y recursos de referencia</h2>
+          <ul style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            <li><strong>Material de cátedra — Clase 14:</strong> <em>Valores extremos, puntos críticos, monotonía y concavidad</em>. Apuntes de Cálculo Diferencial (definiciones, teoremas de Fermat, TVE, TVM, criterios de primera y segunda derivada, ejemplos \(2x-3x^{2/3}\), \(x\ln x\), \(x-x^3\), \(x^{5/3}-5x^{2/3}\) y retos de cierre).</li>
+            <li><strong>Material de cátedra — Clase 13:</strong> <em>Formas indeterminadas y regla de L’Hôpital</em>. Apuntes de Cálculo Diferencial (enlace con \(\lim_{x\to 0^+} x\ln x = 0\) y ejercicio de apertura).</li>
+            <li><strong>Bibliografía fundamental:</strong> Stewart, J. (2018). <em>Cálculo de una variable: Trascendentes tempranas</em> (8.ª ed.). Cengage Learning. Capítulo 4: Aplicaciones de la derivación (Secciones 4.1, 4.2 y 4.3).</li>
+            <li><strong>Videos complementarios de estudio en YouTube:</strong>
+              <ul style="margin-top: var(--space-xs);">
+                <li>Video 1 (Valores extremos y puntos críticos): <span class="mono-value">youtube.com/watch?v=exGHZy2kauY</span></li>
+                <li>Video 2 (Teorema del Valor Extremo e intervalo cerrado): <span class="mono-value">youtube.com/watch?v=Me9oHaEIY8M</span></li>
+                <li>Video 3 (Monotonía y criterio de la primera derivada): <span class="mono-value">youtube.com/watch?v=zpVCw1Ulo6w</span></li>
+                <li>Video 4 (Concavidad y puntos de inflexión): <span class="mono-value">youtube.com/watch?v=3vCkDY4LnJk</span></li>
+                <li>Video 5 (Criterio de la segunda derivada y trazado de curvas): <span class="mono-value">youtube.com/watch?v=xsMYr77bzyo</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag">Transparencia académica</span>
+          <h2 class="subhead-title" style="margin-top: var(--space-xs);">Declaración transparente del uso de Inteligencia Artificial</h2>
+          <p style="font-size: 0.94rem;">En concordancia con las buenas prácticas de integridad académica y docencia universitaria:</p>
+          <div class="aside-box" style="margin-top: var(--space-sm); font-size: 0.92rem;">
+            <p>Este recurso educativo interactivo fue diseñado con apoyo de Inteligencia Artificial generativa para la estructuración hipertextual de las 9 secciones pedagógicas, la programación de las visualizaciones vectoriales (SVG) y el simulador sincronizado de \(f\), \(f'\) y \(f''\) en tiempo real.</p>
+            <p>La selección curricular, la verificación rigurosa de cada enunciado matemático, demostración, contraejemplo y decisión didáctica de aula corresponden íntegramente al docente <strong>Herbert Bolívar Vásquez</strong>, a partir de los apuntes oficiales de la asignatura (Clases 13 y 14) y de la obra de James Stewart.</p>
+          </div>
+          <div style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" onclick="resetAllProgress(this)">Restablecer respuestas guardadas</button>
+            <p id="reset-msg" class="plot-caption" style="margin-top: var(--space-xs);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==================== ESTADO PERSISTENTE ==================== */
+    const appState = {
+      prereqs: {},
+      inicioPrediction: '',
+      actA: '',
+      actB: '',
+      reto2: '',
+      simPreset: 'cubica',
+      simParam: 3,
+      simX: 0.6,
+      simShowTangent: true,
+      simShowConcavity: true,
+      simJustification: '',
+      reto1C: 0,
+      tveView: 'abs',
+      fermatView: 'x2',
+      concView: 'tang'
+    };
+
+    let timerSeconds = 90 * 60;
+    let timerIntervalId = null;
+
+    async function persistState() {
+      updateProgressBadge();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Silently ignore storage quota errors */
+        }
+      }
+    }
+
+    function updateProgressBadge() {
+      let done = 0;
+      if (appState.inicioPrediction) done += 1;
+      if (appState.actA) done += 1;
+      if (appState.actB) done += 1;
+      if (appState.simJustification && appState.simJustification.trim().length >= 8) done += 1;
+      if (appState.reto2) done += 1;
+      const badge = document.getElementById('progress-badge');
+      if (badge) badge.textContent = `${done} / 5`;
+    }
+
+    /* ==================== UTILIDADES SVG Y MATEMÁTICAS ==================== */
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const key in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, key)) {
+          el.setAttribute(key, String(attrs[key]));
+        }
+      }
+      return el;
+    }
+
+    function makeMapper(xMin, xMax, yMin, yMax, width, height, pad) {
+      const p = pad || { l: 44, r: 22, t: 20, b: 30 };
+      const plotW = width - p.l - p.r;
+      const plotH = height - p.t - p.b;
+      return {
+        xMin, xMax, yMin, yMax, width, height, pad: p,
+        mx: function(x) { return p.l + ((x - xMin) / (xMax - xMin)) * plotW; },
+        my: function(y) { return p.t + ((yMax - y) / (yMax - yMin)) * plotH; }
+      };
+    }
+
+    function drawAxesAndGrid(svg, map, xTicks, yTicks) {
+      svg.innerHTML = '';
+      // Gridlines
+      xTicks.forEach(function(tx) {
+        const px = map.mx(tx);
+        svg.appendChild(createSvgEl('line', {
+          x1: px, y1: map.pad.t, x2: px, y2: map.height - map.pad.b,
+          stroke: 'var(--outline-variant)', 'stroke-width': 1, 'stroke-dasharray': '3 3'
+        }));
+        const lbl = createSvgEl('text', {
+          x: px, y: map.height - map.pad.b + 16,
+          'text-anchor': 'middle', 'font-family': 'var(--font-label)',
+          'font-size': 11, fill: 'var(--on-surface-variant)'
+        });
+        lbl.textContent = String(tx);
+        svg.appendChild(lbl);
+      });
+
+      yTicks.forEach(function(ty) {
+        const py = map.my(ty);
+        svg.appendChild(createSvgEl('line', {
+          x1: map.pad.l, y1: py, x2: map.width - map.pad.r, y2: py,
+          stroke: 'var(--outline-variant)', 'stroke-width': 1, 'stroke-dasharray': '3 3'
+        }));
+        const lbl = createSvgEl('text', {
+          x: map.pad.l - 8, y: py + 4,
+          'text-anchor': 'end', 'font-family': 'var(--font-label)',
+          'font-size': 11, fill: 'var(--on-surface-variant)'
+        });
+        lbl.textContent = String(ty);
+        svg.appendChild(lbl);
+      });
+
+      // Zero axes if in view
+      if (map.yMin <= 0 && map.yMax >= 0) {
+        const y0 = map.my(0);
+        svg.appendChild(createSvgEl('line', {
+          x1: map.pad.l, y1: y0, x2: map.width - map.pad.r, y2: y0,
+          stroke: 'var(--on-surface)', 'stroke-width': 1.25
+        }));
+      }
+      if (map.xMin <= 0 && map.xMax >= 0) {
+        const x0 = map.mx(0);
+        svg.appendChild(createSvgEl('line', {
+          x1: x0, y1: map.pad.t, x2: x0, y2: map.height - map.pad.b,
+          stroke: 'var(--on-surface)', 'stroke-width': 1.25
+        }));
+      }
+    }
+
+    function buildCurvePath(fn, xStart, xEnd, steps, map) {
+      let d = '';
+      let penDown = false;
+      for (let i = 0; i <= steps; i++) {
+        const x = xStart + (i / steps) * (xEnd - xStart);
+        const y = fn(x);
+        if (!Number.isFinite(y) || y < map.yMin - 3 || y > map.yMax + 3) {
+          penDown = false;
+          continue;
+        }
+        const px = map.mx(x).toFixed(2);
+        const py = map.my(y).toFixed(2);
+        d += (penDown ? ' L ' : ' M ') + px + ' ' + py;
+        penDown = true;
+      }
+      return d;
+    }
+
+    function addAnnotationDot(svg, map, x, y, color, labelText, dx, dy) {
+      const px = map.mx(x);
+      const py = map.my(y);
+      svg.appendChild(createSvgEl('circle', {
+        cx: px, cy: py, r: 5, fill: color, stroke: 'var(--surface-container-low)', 'stroke-width': 2
+      }));
+      if (labelText) {
+        const txt = createSvgEl('text', {
+          x: px + (dx || 8), y: py + (dy || -8),
+          'font-family': 'var(--font-label)', 'font-size': 11, 'font-weight': 600,
+          fill: color
+        });
+        txt.textContent = labelText;
+        svg.appendChild(txt);
+      }
+    }
+
+    /* ==================== SECCIÓN 01: PRERREQUISITOS ==================== */
+    function togglePrereq(id) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      appState.prereqs[id] = next;
+      updatePrereqFeedback();
+      persistState();
+    }
+
+    function updatePrereqFeedback() {
+      const count = Object.keys(appState.prereqs).filter(function(k) { return appState.prereqs[k]; }).length;
+      const el = document.getElementById('prereq-feedback');
+      if (!el) return;
+      if (count === 0) {
+        el.textContent = `Selecciona los temas que ya recuerdas con claridad; si alguno genera duda, lo repasaremos en la Sección 02 y 03.`;
+      } else if (count < 4) {
+        el.textContent = `Has marcado ${count} de 4 bases previas. Los apartados pendientes se reforzarán en los ejemplos paso a paso.`;
+      } else {
+        el.textContent = `Excelente: 4 de 4 prerrequisitos confirmados. Estás listo para el análisis completo de extremos y concavidad.`;
+      }
+    }
+
+    /* ==================== SECCIÓN 02: INICIO (x ln x) ==================== */
+    let inicioX = 0.20;
+
+    function syncInicioFromSlider(val) {
+      const v = Math.max(0.05, Math.min(1.75, parseFloat(val) || 0.20));
+      const num = document.getElementById('inicio-x-num');
+      if (num) num.value = v.toFixed(2);
+      inicioX = v;
+      renderInicioPlot();
+    }
+
+    function syncInicioFromNumber(val) {
+      const v = Math.max(0.05, Math.min(1.75, parseFloat(val) || 0.20));
+      const slider = document.getElementById('inicio-x-slider');
+      if (slider) slider.value = v.toFixed(2);
+      inicioX = v;
+      renderInicioPlot();
+    }
+
+    function renderInicioPlot() {
+      const svg = document.getElementById('svg-inicio');
+      if (!svg) return;
+      const map = makeMapper(0, 1.85, -0.55, 1.05, 640, 330);
+      drawAxesAndGrid(svg, map, [0.5, 1, 1.5], [-0.5, 0, 0.5, 1]);
+
+      // Curve f(x) = x ln x
+      const pathD = buildCurvePath(function(x) { return x * Math.log(x); }, 0.005, 1.82, 220, map);
+      svg.appendChild(createSvgEl('path', {
+        d: pathD, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3
+      }));
+
+      // Minimum marker at 1/e
+      const xe = 1 / Math.E;
+      addAnnotationDot(svg, map, xe, -xe, 'var(--data-3)', `(1/e, -1/e)`, 10, 16);
+
+      // Current point and tangent line
+      const x0 = inicioX;
+      const y0 = x0 * Math.log(x0);
+      const slope = Math.log(x0) + 1;
+      const tX1 = Math.max(0.02, x0 - 0.38);
+      const tX2 = Math.min(1.82, x0 + 0.38);
+      const tY1 = y0 + slope * (tX1 - x0);
+      const tY2 = y0 + slope * (tX2 - x0);
+
+      svg.appendChild(createSvgEl('line', {
+        x1: map.mx(tX1), y1: map.my(tY1), x2: map.mx(tX2), y2: map.my(tY2),
+        stroke: 'var(--data-2)', 'stroke-width': 2.5
+      }));
+      addAnnotationDot(svg, map, x0, y0, 'var(--data-2)', `x₀=${x0.toFixed(2)}`, 10, -10);
+
+      const fxEl = document.getElementById('inicio-fx');
+      const dfxEl = document.getElementById('inicio-dfx');
+      if (fxEl) fxEl.textContent = y0.toFixed(3);
+      if (dfxEl) {
+        const tag = Math.abs(slope) < 0.04 ? ` ≈ 0 (horizontal)` : (slope < 0 ? ` < 0 (baja)` : ` > 0 (sube)`);
+        dfxEl.textContent = `${slope.toFixed(3)}${tag}`;
+      }
+    }
+
+    function checkInicioPrediction(choice, btn) {
+      const container = document.getElementById('inicio-choices');
+      if (container) {
+        const btns = container.querySelectorAll('.choice-btn');
+        btns.forEach(function(b) { b.classList.remove('is-selected'); });
+      }
+      if (btn) btn.classList.add('is-selected');
+      appState.inicioPrediction = choice;
+      renderInicioFeedback(choice);
+      persistState();
+    }
+
+    function renderInicioFeedback(choice) {
+      const fb = document.getElementById('inicio-feedback');
+      if (!fb) return;
+      if (choice === 'b') {
+        fb.innerHTML = `<div class="callout-positive"><strong>Correcto:</strong> Al derivar por regla del producto, \\(f'(x) = \\ln x + 1\\). Igualando a cero resulta \\(\\ln x = -1 \\implies x = 1/e \\approx 0.368\\), con mínimo absoluto \\(f(1/e) = -1/e \\approx -0.368\\).</div>`;
+        syncInicioFromSlider(0.37);
+      } else if (choice === 'a') {
+        fb.innerHTML = `<div class="callout-warm"><strong>Cuidado:</strong> En \\(x = 0.50\\) la pendiente es \\(f'(0.5) = \\ln(0.5) + 1 \\approx +0.307 > 0\\); ¡la curva ya va subiendo! La tangente se vuelve horizontal antes, en \\(x = 1/e \\approx 0.368\\).</div>`;
+      } else if (choice === 'c') {
+        fb.innerHTML = `<div class="callout-warm"><strong>Revisa la gráfica:</strong> En \\(x = 1\\) el valor es \\(f(1)=0\\), pero antes (entre \\(0\\) y \\(1\\)) \\(f(x)\\) es negativa porque \\(\\ln x < 0\\). El mínimo ocurre en \\(x = 1/e \\approx 0.368\\).</div>`;
+      }
+      renderMathIn(fb);
+    }
+
+    /* ==================== SECCIÓN 03: DIAGRAMS INTERACTIVOS ==================== */
+    function setTveView(view) {
+      appState.tveView = view;
+      ['abs', 'open', 'disc'].forEach(function(k, idx) {
+        const b = document.getElementById(`tve-btn-${idx + 1}`);
+        if (b) b.setAttribute('aria-selected', k === view ? 'true' : 'false');
+      });
+      const svg = document.getElementById('svg-tve');
+      const cap = document.getElementById('tve-caption');
+      if (!svg || !cap) return;
+
+      if (view === 'abs') {
+        const map = makeMapper(-2.3, 2.3, -0.5, 3.6, 540, 310);
+        drawAxesAndGrid(svg, map, [-2, -1, 0, 1, 2], [0, 1, 2, 3]);
+        const d = buildCurvePath(function(x) { return Math.abs(x * x - 1); }, -2, 2, 200, map);
+        svg.appendChild(createSvgEl('path', { d: d, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3 }));
+        addAnnotationDot(svg, map, -2, 3, 'var(--data-4)', 'Máx abs (-2,3)', 8, 4);
+        addAnnotationDot(svg, map, 2, 3, 'var(--data-4)', 'Máx abs (2,3)', -96, 4);
+        addAnnotationDot(svg, map, 0, 1, 'var(--data-2)', 'Máx local (0,1)', -44, -12);
+        addAnnotationDot(svg, map, -1, 0, 'var(--data-3)', 'Mín (-1,0)', -35, 18);
+        addAnnotationDot(svg, map, 1, 0, 'var(--data-3)', 'Mín (1,0)', -22, 18);
+        cap.textContent = `f(x) = |x² - 1| en [-2, 2]: continua en intervalo cerrado. Máximo absoluto 3 (en bordes ±2, no locales); máximo local 1 (en 0); mínimo local y absoluto 0 (en ±1).`;
+      } else if (view === 'open') {
+        const map = makeMapper(-0.2, 1.25, -0.2, 1.25, 540, 310);
+        drawAxesAndGrid(svg, map, [0, 0.5, 1], [0, 0.5, 1]);
+        const d = buildCurvePath(function(x) { return x * x; }, 0.01, 0.99, 120, map);
+        svg.appendChild(createSvgEl('path', { d: d, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3 }));
+        svg.appendChild(createSvgEl('circle', { cx: map.mx(0), cy: map.my(0), r: 5, fill: 'var(--surface-container-low)', stroke: 'var(--data-4)', 'stroke-width': 2.5 }));
+        svg.appendChild(createSvgEl('circle', { cx: map.mx(1), cy: map.my(1), r: 5, fill: 'var(--surface-container-low)', stroke: 'var(--data-4)', 'stroke-width': 2.5 }));
+        cap.textContent = `f(x) = x² en intervalo abierto (0, 1): continua pero NO cerrado. Se acerca a 0 y 1 sin alcanzarlos; no existe máximo ni mínimo absoluto.`;
+      } else {
+        const map = makeMapper(-0.2, 1.25, -0.2, 1.25, 540, 310);
+        drawAxesAndGrid(svg, map, [0, 0.5, 1], [0, 0.5, 1]);
+        const d = buildCurvePath(function(x) { return x; }, 0, 0.99, 80, map);
+        svg.appendChild(createSvgEl('path', { d: d, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3 }));
+        svg.appendChild(createSvgEl('circle', { cx: map.mx(0), cy: map.my(0), r: 5, fill: 'var(--data-3)' }));
+        svg.appendChild(createSvgEl('circle', { cx: map.mx(1), cy: map.my(1), r: 5, fill: 'var(--surface-container-low)', stroke: 'var(--data-4)', 'stroke-width': 2.5 }));
+        addAnnotationDot(svg, map, 1, 0, 'var(--data-3)', 'f(1) = 0', -28, -10);
+        cap.textContent = `f(x) = x si 0 ≤ x < 1 y f(1) = 0 en [0, 1]: intervalo cerrado pero NO continua. Hay mínimo absoluto (0), pero no máximo absoluto.`;
+      }
+    }
+
+    function setFermatView(view) {
+      appState.fermatView = view;
+      ['x2', 'abs', 'x3'].forEach(function(k, idx) {
+        const b = document.getElementById(`fermat-btn-${idx + 1}`);
+        if (b) b.setAttribute('aria-selected', k === view ? 'true' : 'false');
+      });
+      const svg = document.getElementById('svg-fermat');
+      const cap = document.getElementById('fermat-caption');
+      if (!svg || !cap) return;
+
+      const map = makeMapper(-1.5, 1.5, -1.6, 2.2, 540, 280);
+      drawAxesAndGrid(svg, map, [-1, 0, 1], [-1, 0, 1, 2]);
+      let fn, txt;
+      if (view === 'x2') {
+        fn = function(x) { return x * x; };
+        txt = `f(x) = x²: f'(0) = 0 y tangente horizontal en (0,0). Cambio de - a + ⇒ mínimo local.`;
+      } else if (view === 'abs') {
+        fn = function(x) { return Math.abs(x); };
+        txt = `f(x) = |x|: f'(0) no existe (esquina), pero x=0 sigue siendo número crítico y mínimo local.`;
+      } else {
+        fn = function(x) { return x * x * x; };
+        txt = `f(x) = x³: f'(0) = 0 (tangente horizontal y=0), pero f'(x)=3x² ≥ 0 a ambos lados ⇒ NO es extremo.`;
+      }
+      const d = buildCurvePath(fn, -1.4, 1.4, 180, map);
+      svg.appendChild(createSvgEl('path', { d: d, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3 }));
+      if (view !== 'abs') {
+        svg.appendChild(createSvgEl('line', {
+          x1: map.mx(-0.8), y1: map.my(0), x2: map.mx(0.8), y2: map.my(0),
+          stroke: 'var(--data-2)', 'stroke-width': 2.2
+        }));
+      }
+      addAnnotationDot(svg, map, 0, 0, 'var(--data-2)', 'c = 0', 10, -10);
+      cap.textContent = txt;
+    }
+
+    function setConcView(view) {
+      appState.concView = view;
+      ['tang', 'x4', 'cbrt'].forEach(function(k, idx) {
+        const b = document.getElementById(`conc-btn-${idx + 1}`);
+        if (b) b.setAttribute('aria-selected', k === view ? 'true' : 'false');
+      });
+      const svg = document.getElementById('svg-conc');
+      const cap = document.getElementById('conc-caption');
+      if (!svg || !cap) return;
+
+      if (view === 'tang') {
+        const map = makeMapper(-0.2, 2.2, -0.3, 3.8, 540, 280);
+        drawAxesAndGrid(svg, map, [0, 1, 2], [0, 1, 2, 3]);
+        svg.appendChild(createSvgEl('path', {
+          d: buildCurvePath(function(x) { return x * x; }, -0.1, 1.95, 140, map),
+          fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3
+        }));
+        svg.appendChild(createSvgEl('path', {
+          d: buildCurvePath(function(x) { return Math.sqrt(x); }, 0, 2.1, 140, map),
+          fill: 'none', stroke: 'var(--data-3)', 'stroke-width': 3
+        }));
+        // Tangent to x^2 at c=1: y = 2x - 1
+        svg.appendChild(createSvgEl('line', {
+          x1: map.mx(0.3), y1: map.my(-0.4), x2: map.mx(2.0), y2: map.my(3.0),
+          stroke: 'var(--data-2)', 'stroke-width': 2, 'stroke-dasharray': '5 3'
+        }));
+        // Tangent to sqrt(x) at c=1: y = 0.5x + 0.5
+        svg.appendChild(createSvgEl('line', {
+          x1: map.mx(0), y1: map.my(0.5), x2: map.mx(2.1), y2: map.my(1.55),
+          stroke: 'var(--data-4)', 'stroke-width': 2, 'stroke-dasharray': '5 3'
+        }));
+        addAnnotationDot(svg, map, 1, 1, 'var(--primary)', '(1,1)', 10, -8);
+        cap.textContent = `En c = 1: x² (petróleo, f''=2>0) queda encima de su tangente; √x (verde, f''=-1/4<0) queda debajo de su tangente.`;
+      } else if (view === 'x4') {
+        const map = makeMapper(-1.5, 1.5, -0.5, 3.0, 540, 280);
+        drawAxesAndGrid(svg, map, [-1, 0, 1], [0, 1, 2]);
+        svg.appendChild(createSvgEl('path', {
+          d: buildCurvePath(function(x) { return Math.pow(x, 4); }, -1.35, 1.35, 160, map),
+          fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3
+        }));
+        addAnnotationDot(svg, map, 0, 0, 'var(--data-3)', 'f\'\'(0)=0 (mínimo, sin inflexión)', 10, -10);
+        cap.textContent = `f(x) = x⁴: f'(0)=0 y f''(0)=0, pero f''(x)=12x² > 0 a ambos lados. El criterio de 2.ª derivada no decide; es mínimo local.`;
+      } else {
+        const map = makeMapper(-2.2, 2.2, -1.6, 1.6, 540, 280);
+        drawAxesAndGrid(svg, map, [-2, -1, 0, 1, 2], [-1, 0, 1]);
+        svg.appendChild(createSvgEl('path', {
+          d: buildCurvePath(function(x) { return Math.cbrt(x); }, -2.1, 2.1, 180, map),
+          fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3
+        }));
+        svg.appendChild(createSvgEl('line', {
+          x1: map.mx(0), y1: map.my(-1.2), x2: map.mx(0), y2: map.my(1.2),
+          stroke: 'var(--data-2)', 'stroke-width': 2, 'stroke-dasharray': '4 3'
+        }));
+        addAnnotationDot(svg, map, 0, 0, 'var(--data-2)', 'Inflexión con tangente vertical', 10, -10);
+        cap.textContent = `f(x) = ∛x: f''(0) no existe, pero la concavidad cambia de arriba (x<0) a abajo (x>0) ⇒ sí es punto de inflexión.`;
+      }
+    }
+
+    /* ==================== SECCIÓN 04: EJEMPLOS Y ACTIVIDADES ==================== */
+    function renderStaticExamples() {
+      // Ejemplo 1: 2x - 3x^(2/3) on [-1, 3]
+      const svg1 = document.getElementById('svg-ex1');
+      if (svg1) {
+        const map1 = makeMapper(-1.3, 3.3, -5.5, 1.2, 500, 340);
+        drawAxesAndGrid(svg1, map1, [-1, 0, 1, 2, 3], [-5, -4, -3, -2, -1, 0, 1]);
+        const d1 = buildCurvePath(function(x) { return 2 * x - 3 * Math.pow(Math.cbrt(x), 2); }, -1, 3, 240, map1);
+        svg1.appendChild(createSvgEl('path', { d: d1, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3 }));
+        addAnnotationDot(svg1, map1, -1, -5, 'var(--data-4)', 'Mín abs (-1,-5)', 10, 4);
+        addAnnotationDot(svg1, map1, 0, 0, 'var(--data-2)', 'Cúspide / Máx abs (0,0)', 10, -10);
+        addAnnotationDot(svg1, map1, 1, -1, 'var(--data-3)', 'Mín local (1,-1)', 10, 16);
+        addAnnotationDot(svg1, map1, 3, 6 - 3 * Math.cbrt(9), 'var(--on-surface-variant)', '(3, -0.24)', -68, -12);
+      }
+
+      // Ejemplo 2: x - x^3 and s(x) = 1 - 3x^2
+      const svg2 = document.getElementById('svg-ex2');
+      if (svg2) {
+        const map2 = makeMapper(-1.45, 1.45, -1.6, 1.6, 500, 320);
+        drawAxesAndGrid(svg2, map2, [-1, 0, 1], [-1, 0, 1]);
+        svg2.appendChild(createSvgEl('path', {
+          d: buildCurvePath(function(x) { return 1 - 3 * x * x; }, -1.25, 1.25, 150, map2),
+          fill: 'none', stroke: 'var(--data-2)', 'stroke-width': 2, 'stroke-dasharray': '5 3'
+        }));
+        svg2.appendChild(createSvgEl('path', {
+          d: buildCurvePath(function(x) { return x - x * x * x; }, -1.35, 1.35, 180, map2),
+          fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3
+        }));
+        const xc = 1 / Math.sqrt(3);
+        const yc = xc - Math.pow(xc, 3);
+        addAnnotationDot(svg2, map2, xc, yc, 'var(--data-3)', 'Máx local', 8, -8);
+        addAnnotationDot(svg2, map2, -xc, -yc, 'var(--data-4)', 'Mín local', -68, 16);
+        addAnnotationDot(svg2, map2, 0, 0, 'var(--primary)', 'Inflexión (0,0)', 8, 14);
+        addAnnotationDot(svg2, map2, 0, 1, 'var(--data-2)', 's(0)=1 máx', 8, -6);
+      }
+    }
+
+    function evaluateActivityA(val) {
+      appState.actA = val;
+      const fb = document.getElementById('act-a-feedback');
+      if (!fb) return;
+      if (!val) { fb.innerHTML = ''; persistState(); return; }
+      if (val === 'opt2') {
+        fb.innerHTML = `<div class="callout-positive"><strong>Correcto:</strong> En \\(x=0\\), \\(f'\\) cambia de \\(+\\) a \\(-\\), lo que confirma un máximo local en la cúspide \\((0,0)\\). Sin embargo, \\(f''(x) = \\frac{10(x+1)}{9x^{4/3}} > 0\\) a ambos lados de \\(0\\), por lo que <strong>no</strong> es punto de inflexión.</div>`;
+      } else {
+        fb.innerHTML = `<div class="callout-warm"><strong>Revisa el signo de \\(f'\\) y \\(f''\\):</strong> Aunque \\(f'(0)\\) y \\(f''(0)\\) no existen, observa que \\(x^{4/3} > 0\\) en torno a \\(0\\), así que \\(f''\\) mantiene signo positivo cerca de \\(0\\) y \\(f'\\) pasa de \\(+\\) a \\(-\\).</div>`;
+      }
+      renderMathIn(fb);
+      persistState();
+    }
+
+    function evaluateActivityB(val) {
+      appState.actB = val;
+      const fb = document.getElementById('act-b-feedback');
+      if (!fb) return;
+      if (!val) { fb.innerHTML = ''; persistState(); return; }
+      if (val === 'opt2') {
+        fb.innerHTML = `<div class="callout-positive"><strong>Exacto:</strong> Evaluando en críticos (\\(0, 3\\)) y fronteras (\\(-1, 5\\)): \\(f(-1)=5\\), \\(f(0)=0\\), \\(f(3)=-27\\), \\(f(5)=125\\). Así el mínimo absoluto es \\(-27\\) y el máximo absoluto es \\(125\\).</div>`;
+      } else {
+        fb.innerHTML = `<div class="callout-warm"><strong>Verifica los candidatos:</strong> Recuerda el Método del Intervalo Cerrado: debes comparar \\(f(-1)=5\\), \\(f(0)=0\\), \\(f(3)=-27\\) y \\(f(5)=125\\).</div>`;
+      }
+      renderMathIn(fb);
+      persistState();
+    }
+
+    /* ==================== SECCIÓN 05: SIMULADOR INTERACTIVO ==================== */
+    const simModels = {
+      cubica: {
+        title: function(a) { return `f(x) = x³ - (${a.toFixed(2)})x`; },
+        paramDesc: `controla la separación de extremos`,
+        xRange: [-2.4, 2.4],
+        yRange: [-5.5, 5.5],
+        dyRange: [-6, 8],
+        f: function(x, a) { return x * x * x - a * x; },
+        df: function(x, a) { return 3 * x * x - a; },
+        ddf: function(x, a) { return 6 * x; },
+        critPoint: function(a) { return a > 0 ? Math.sqrt(a / 3) : 0; },
+        inflPoint: function() { return 0; }
+      },
+      cuartica: {
+        title: function(a) { return `f(x) = x⁴ - (${a.toFixed(2)})x³`; },
+        paramDesc: `desplaza mínimo y segunda inflexión`,
+        xRange: [-1.8, 3.6],
+        yRange: [-12, 12],
+        dyRange: [-14, 16],
+        f: function(x, a) { return Math.pow(x, 4) - a * Math.pow(x, 3); },
+        df: function(x, a) { return 4 * Math.pow(x, 3) - 3 * a * x * x; },
+        ddf: function(x, a) { return 12 * x * x - 6 * a * x; },
+        critPoint: function(a) { return 0.75 * a; },
+        inflPoint: function(a) { return 0.5 * a; }
+      },
+      cuspide: {
+        title: function(a) { return `f(x) = (${a.toFixed(2)})x - 3x^(2/3)`; },
+        paramDesc: `pendiente lineal frente a la cúspide en x=0`,
+        xRange: [-2.0, 3.0],
+        yRange: [-6.0, 3.0],
+        dyRange: [-5, 6],
+        f: function(x, a) { return a * x - 3 * Math.pow(Math.cbrt(x), 2); },
+        df: function(x, a) { return Math.abs(x) < 1e-4 ? NaN : a - 2 / Math.cbrt(x); },
+        ddf: function(x, a) { return Math.abs(x) < 1e-4 ? NaN : (2 / 3) / Math.pow(Math.cbrt(x), 4); },
+        critPoint: function(a) { return Math.abs(a) > 0.2 ? Math.pow(2 / a, 3) : 0; },
+        inflPoint: function() { return 0; }
+      },
+      xlnx: {
+        title: function(a) { return `f(x) = x·ln(x) + (${a.toFixed(2)})x`; },
+        paramDesc: `desplaza el mínimo e^(-1-a)`,
+        xRange: [0.02, 2.5],
+        yRange: [-2.5, 4.0],
+        dyRange: [-3, 4],
+        f: function(x, a) { return x <= 0 ? NaN : x * Math.log(x) + a * x; },
+        df: function(x, a) { return x <= 0 ? NaN : Math.log(x) + 1 + a; },
+        ddf: function(x, a) { return x <= 0 ? NaN : 1 / x; },
+        critPoint: function(a) { return Math.min(2.4, Math.max(0.05, Math.exp(-1 - a))); },
+        inflPoint: function() { return 0.5; }
+      }
+    };
+
+    function setSimPreset(preset) {
+      appState.simPreset = preset;
+      const model = simModels[preset] || simModels.cubica;
+      const xSlider = document.getElementById('sim-x-slider');
+      const xNum = document.getElementById('sim-x-num');
+      if (xSlider && xNum) {
+        xSlider.min = model.xRange[0];
+        xSlider.max = model.xRange[1];
+        xNum.min = model.xRange[0];
+        xNum.max = model.xRange[1];
+        const midX = Math.max(model.xRange[0] + 0.1, Math.min(model.xRange[1] - 0.1, appState.simX));
+        appState.simX = parseFloat(midX.toFixed(2));
+        xSlider.value = appState.simX;
+        xNum.value = appState.simX;
+      }
+      const pDesc = document.getElementById('sim-param-desc');
+      if (pDesc) pDesc.textContent = model.paramDesc;
+      renderSimulator();
+      persistState();
+    }
+
+    function syncParamFromSlider(val) {
+      const v = Math.max(-3, Math.min(4, parseFloat(val) || 0));
+      const num = document.getElementById('sim-param-num');
+      if (num) num.value = v;
+      appState.simParam = v;
+      renderSimulator();
+      persistState();
+    }
+
+    function syncParamFromNumber(val) {
+      const v = Math.max(-3, Math.min(4, parseFloat(val) || 0));
+      const slider = document.getElementById('sim-param-slider');
+      if (slider) slider.value = v;
+      appState.simParam = v;
+      renderSimulator();
+      persistState();
+    }
+
+    function syncSimXFromSlider(val) {
+      const model = simModels[appState.simPreset] || simModels.cubica;
+      const v = Math.max(model.xRange[0], Math.min(model.xRange[1], parseFloat(val) || 0));
+      const num = document.getElementById('sim-x-num');
+      if (num) num.value = v.toFixed(2);
+      appState.simX = v;
+      renderSimulator();
+      persistState();
+    }
+
+    function syncSimXFromNumber(val) {
+      const model = simModels[appState.simPreset] || simModels.cubica;
+      const v = Math.max(model.xRange[0], Math.min(model.xRange[1], parseFloat(val) || 0));
+      const slider = document.getElementById('sim-x-slider');
+      if (slider) slider.value = v.toFixed(2);
+      appState.simX = v;
+      renderSimulator();
+      persistState();
+    }
+
+    function toggleSimLayer(layer) {
+      if (layer === 'tangent') {
+        appState.simShowTangent = !appState.simShowTangent;
+        const btn = document.getElementById('sim-toggle-tangent');
+        if (btn) {
+          btn.setAttribute('aria-pressed', appState.simShowTangent ? 'true' : 'false');
+          btn.textContent = `Tangente: ${appState.simShowTangent ? 'Sí' : 'No'}`;
+        }
+      } else if (layer === 'concavity') {
+        appState.simShowConcavity = !appState.simShowConcavity;
+        const btn = document.getElementById('sim-toggle-concavity');
+        if (btn) {
+          btn.setAttribute('aria-pressed', appState.simShowConcavity ? 'true' : 'false');
+          btn.textContent = `Concavidad: ${appState.simShowConcavity ? 'Sí' : 'No'}`;
+        }
+      }
+      renderSimulator();
+      persistState();
+    }
+
+    function jumpToSpecialPoint(kind) {
+      const model = simModels[appState.simPreset] || simModels.cubica;
+      const target = kind === 'crit' ? model.critPoint(appState.simParam) : model.inflPoint(appState.simParam);
+      const clamped = Math.max(model.xRange[0], Math.min(model.xRange[1], target));
+      syncSimXFromSlider(clamped.toFixed(2));
+    }
+
+    function renderSimulator() {
+      const model = simModels[appState.simPreset] || simModels.cubica;
+      const a = appState.simParam;
+      const x0 = appState.simX;
+
+      const titleEl = document.getElementById('sim-fn-title');
+      if (titleEl) titleEl.textContent = `Función activa: ${model.title(a)}`;
+
+      const svgF = document.getElementById('svg-sim-f');
+      const svgDF = document.getElementById('svg-sim-df');
+      if (!svgF || !svgDF) return;
+
+      const mapF = makeMapper(model.xRange[0], model.xRange[1], model.yRange[0], model.yRange[1], 640, 270);
+      const xTicks = [-2, -1, 0, 1, 2, 3].filter(function(t) { return t >= model.xRange[0] && t <= model.xRange[1]; });
+      const yTicksF = [-8, -4, 0, 4, 8].filter(function(t) { return t >= model.yRange[0] && t <= model.yRange[1]; });
+      drawAxesAndGrid(svgF, mapF, xTicks, yTicksF);
+
+      // Draw f(x) segmented by concavity sign if enabled
+      const steps = 200;
+      const xStart = model.xRange[0];
+      const xEnd = model.xRange[1];
+      for (let i = 0; i < steps; i++) {
+        const xa = xStart + (i / steps) * (xEnd - xStart);
+        const xb = xStart + ((i + 1) / steps) * (xEnd - xStart);
+        const xm = 0.5 * (xa + xb);
+        const ya = model.f(xa, a);
+        const yb = model.f(xb, a);
+        if (!Number.isFinite(ya) || !Number.isFinite(yb)) continue;
+        if (Math.abs(ya) > 30 || Math.abs(yb) > 30) continue;
+        const ddfm = model.ddf(xm, a);
+        let segColor = 'var(--data-1)';
+        if (appState.simShowConcavity && Number.isFinite(ddfm)) {
+          segColor = ddfm >= 0 ? 'var(--data-1)' : 'var(--data-4)';
+        }
+        svgF.appendChild(createSvgEl('line', {
+          x1: mapF.mx(xa), y1: mapF.my(ya), x2: mapF.mx(xb), y2: mapF.my(yb),
+          stroke: segColor, 'stroke-width': 3.2, 'stroke-linecap': 'round'
+        }));
+      }
+
+      // Tangent line and point x0
+      const fx0 = model.f(x0, a);
+      const dfx0 = model.df(x0, a);
+      const ddfx0 = model.ddf(x0, a);
+
+      if (appState.simShowTangent && Number.isFinite(fx0) && Number.isFinite(dfx0)) {
+        const span = (model.xRange[1] - model.xRange[0]) * 0.22;
+        const tx1 = Math.max(model.xRange[0], x0 - span);
+        const tx2 = Math.min(model.xRange[1], x0 + span);
+        svgF.appendChild(createSvgEl('line', {
+          x1: mapF.mx(tx1), y1: mapF.my(fx0 + dfx0 * (tx1 - x0)),
+          x2: mapF.mx(tx2), y2: mapF.my(fx0 + dfx0 * (tx2 - x0)),
+          stroke: 'var(--data-2)', 'stroke-width': 2.5
+        }));
+      }
+      if (Number.isFinite(fx0)) {
+        addAnnotationDot(svgF, mapF, x0, fx0, 'var(--data-2)', `x₀=${x0.toFixed(2)}`, 10, -10);
+      }
+
+      // Lower synchronized panel: f'(x) and f''(x)
+      const mapDF = makeMapper(model.xRange[0], model.xRange[1], model.dyRange[0], model.dyRange[1], 640, 185);
+      const yTicksDF = [-10, -5, 0, 5, 10].filter(function(t) { return t >= model.dyRange[0] && t <= model.dyRange[1]; });
+      drawAxesAndGrid(svgDF, mapDF, xTicks, yTicksDF);
+
+      svgDF.appendChild(createSvgEl('path', {
+        d: buildCurvePath(function(x) { return model.ddf(x, a); }, xStart, xEnd, 180, mapDF),
+        fill: 'none', stroke: 'var(--data-4)', 'stroke-width': 2, 'stroke-dasharray': '5 3'
+      }));
+      svgDF.appendChild(createSvgEl('path', {
+        d: buildCurvePath(function(x) { return model.df(x, a); }, xStart, xEnd, 180, mapDF),
+        fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 2.6
+      }));
+
+      // Vertical tracker line on derivative panel
+      svgDF.appendChild(createSvgEl('line', {
+        x1: mapDF.mx(x0), y1: mapDF.pad.t, x2: mapDF.mx(x0), y2: mapDF.height - mapDF.pad.b,
+        stroke: 'var(--data-2)', 'stroke-width': 1.5, 'stroke-dasharray': '3 3'
+      }));
+      if (Number.isFinite(dfx0)) addAnnotationDot(svgDF, mapDF, x0, dfx0, 'var(--data-1)', `f'`, 8, -6);
+      if (Number.isFinite(ddfx0)) addAnnotationDot(svgDF, mapDF, x0, ddfx0, 'var(--data-4)', `f''`, 8, 12);
+
+      // Update live readouts
+      const bx = document.getElementById('sim-x0-badge');
+      const vf = document.getElementById('sim-val-f');
+      const vdf = document.getElementById('sim-val-df');
+      const vddf = document.getElementById('sim-val-ddf');
+      if (bx) bx.textContent = x0.toFixed(2);
+      if (vf) vf.textContent = Number.isFinite(fx0) ? fx0.toFixed(3) : 'No def.';
+      if (vdf) {
+        if (!Number.isFinite(dfx0)) vdf.textContent = 'No existe (cúspide)';
+        else if (Math.abs(dfx0) < 0.08) vdf.textContent = `${dfx0.toFixed(3)} · Crítico`;
+        else vdf.textContent = `${dfx0.toFixed(3)} · ${dfx0 > 0 ? 'Crece' : 'Decrece'}`;
+      }
+      if (vddf) {
+        if (!Number.isFinite(ddfx0)) vddf.textContent = 'No existe';
+        else if (Math.abs(ddfx0) < 0.08) vddf.textContent = `${ddfx0.toFixed(3)} · f''≈0`;
+        else vddf.textContent = `${ddfx0.toFixed(3)} · ${ddfx0 > 0 ? 'Cóncava ↑' : 'Cóncava ↓'}`;
+      }
+    }
+
+    function saveSimNote(val) {
+      appState.simJustification = val;
+      persistState();
+    }
+
+    function verifySimPrediction() {
+      const model = simModels[appState.simPreset] || simModels.cubica;
+      const dfx0 = model.df(appState.simX, appState.simParam);
+      const ddfx0 = model.ddf(appState.simX, appState.simParam);
+      const predM = (document.getElementById('sim-pred-mono') || {}).value || '';
+      const predC = (document.getElementById('sim-pred-conc') || {}).value || '';
+      const fb = document.getElementById('sim-pred-feedback');
+      if (!fb) return;
+
+      if (!predM || !predC) {
+        fb.innerHTML = `<div class="callout-warm">Elige primero tu predicción de monotonía y de concavidad para \\(x_0 = ${appState.simX.toFixed(2)}\\).</div>`;
+        renderMathIn(fb);
+        return;
+      }
+
+      const actualM = !Number.isFinite(dfx0) || Math.abs(dfx0) < 0.08 ? 'critico' : (dfx0 > 0 ? 'creciente' : 'decreciente');
+      const actualC = !Number.isFinite(ddfx0) || Math.abs(ddfx0) < 0.08 ? 'inflexion' : (ddfx0 > 0 ? 'arriba' : 'abajo');
+
+      const okM = predM === actualM;
+      const okC = predC === actualC;
+      if (okM && okC) {
+        fb.innerHTML = `<div class="callout-positive"><strong>¡Predicción exacta!</strong> En \\(x_0=${appState.simX.toFixed(2)}\\) coinciden tu análisis y los valores calculados de \\(f'\\) y \\(f''\\).</div>`;
+      } else {
+        fb.innerHTML = `<div class="callout-warm"><strong>Contraste con el simulador:</strong> Monotonía real: <strong>${actualM}</strong> (\\(f'=${Number.isFinite(dfx0) ? dfx0.toFixed(2) : '\\nexists'}\\)); Concavidad real: <strong>${actualC}</strong> (\\(f''=${Number.isFinite(ddfx0) ? ddfx0.toFixed(2) : '\\nexists'}\\)). Observa cómo la curva del panel inferior cambia de signo respecto al eje horizontal.</div>`;
+      }
+      renderMathIn(fb);
+      persistState();
+    }
+
+    /* ==================== SECCIÓN 07: RETOS DE CIERRE ==================== */
+    function syncReto1FromSlider(val) {
+      const v = Math.max(-3.5, Math.min(3.5, parseFloat(val) || 0));
+      const num = document.getElementById('reto1-c-num');
+      if (num) num.value = v.toFixed(1);
+      appState.reto1C = v;
+      renderReto1Plot();
+      persistState();
+    }
+
+    function syncReto1FromNumber(val) {
+      const v = Math.max(-3.5, Math.min(3.5, parseFloat(val) || 0));
+      const slider = document.getElementById('reto1-c-slider');
+      if (slider) slider.value = v.toFixed(1);
+      appState.reto1C = v;
+      renderReto1Plot();
+      persistState();
+    }
+
+    function renderReto1Plot() {
+      const svg = document.getElementById('svg-reto1');
+      const status = document.getElementById('reto1-status');
+      if (!svg || !status) return;
+      const c = appState.reto1C;
+      const yLine = -c;
+
+      const map = makeMapper(-2.3, 2.3, -4.0, 4.0, 500, 240);
+      drawAxesAndGrid(svg, map, [-2, -1, 0, 1, 2], [-3, -2, 0, 2, 3]);
+      svg.appendChild(createSvgEl('path', {
+        d: buildCurvePath(function(x) { return x * x * x - 3 * x; }, -2.2, 2.2, 180, map),
+        fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3
+      }));
+      svg.appendChild(createSvgEl('line', {
+        x1: map.mx(-2.2), y1: map.my(yLine), x2: map.mx(2.2), y2: map.my(yLine),
+        stroke: 'var(--data-2)', 'stroke-width': 2.5
+      }));
+
+      // Find roots numerically by scanning 2000 intervals
+      const roots = [];
+      let prevX = -2.2;
+      let prevV = prevX * prevX * prevX - 3 * prevX + c;
+      for (let i = 1; i <= 1200; i++) {
+        const curX = -2.2 + (i / 1200) * 4.4;
+        const curV = curX * curX * curX - 3 * curX + c;
+        if (Math.abs(curV) < 1e-4) {
+          roots.push(curX);
+        } else if (prevV * curV < 0) {
+          roots.push(0.5 * (prevX + curX));
+        }
+        prevX = curX;
+        prevV = curV;
+      }
+      // Also exact check near +-1 when |c| == 2
+      let countLabel = '';
+      if (Math.abs(Math.abs(c) - 2) < 0.05) {
+        countLabel = `2 raíces reales distintas (tangencia en extremo local)`;
+      } else if (Math.abs(c) > 2) {
+        countLabel = `1 raíz real única`;
+      } else {
+        countLabel = `3 raíces reales distintas`;
+      }
+
+      roots.forEach(function(r) {
+        addAnnotationDot(svg, map, r, yLine, 'var(--data-4)', '', 0, 0);
+      });
+
+      status.innerHTML = `Con <strong>c = ${c.toFixed(1)}</strong> (recta \\(y = ${yLine.toFixed(1)}\\)): <strong>${countLabel}</strong>.`;
+      renderMathIn(status);
+    }
+
+    function renderReto2Plot() {
+      const svg = document.getElementById('svg-reto2');
+      if (!svg) return;
+      const map = makeMapper(-2.0, 1.8, -1.2, 4.5, 500, 220);
+      drawAxesAndGrid(svg, map, [-1, 0, 1], [0, 1, 2, 3, 4]);
+      svg.appendChild(createSvgEl('path', {
+        d: buildCurvePath(function(x) { return Math.exp(x); }, -1.9, 1.55, 160, map),
+        fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 3
+      }));
+      svg.appendChild(createSvgEl('line', {
+        x1: map.mx(-1.9), y1: map.my(-0.9), x2: map.mx(1.6), y2: map.my(2.6),
+        stroke: 'var(--data-2)', 'stroke-width': 2.2
+      }));
+      addAnnotationDot(svg, map, 0, 1, 'var(--data-3)', 'Tangencia (0,1)', 10, 12);
+    }
+
+    function evaluateReto2(val) {
+      appState.reto2 = val;
+      const fb = document.getElementById('reto2-feedback');
+      if (!fb) return;
+      if (!val) { fb.innerHTML = ''; persistState(); return; }
+      if (val === 'opt2') {
+        fb.innerHTML = `<div class="callout-positive"><strong>Correcto:</strong> La positividad estricta de \\(f''(x) = e^x > 0\\) garantiza que \\(e^x\\) queda por encima de su recta tangente \\(y = 1 + x\\) en todo \\(\\mathbb{R} \\setminus \\{0\\}\\).</div>`;
+      } else {
+        fb.innerHTML = `<div class="callout-warm"><strong>Atención:</strong> El crecimiento asintótico en \\(+\\infty\\) o comparar derivadas puntuales no prueba la desigualdad para todo \\(x \\in \\mathbb{R}\\) (¡piensa en \\(x < 0\\)!). Usa la concavidad global o el mínimo absoluto de \\(e^x - 1 - x\\).</div>`;
+      }
+      renderMathIn(fb);
+      persistState();
+    }
+
+    /* ==================== SECCIÓN 08: CRONÓMETRO DOCENTE ==================== */
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleClassTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      const disp = document.getElementById('timer-display');
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+        if (btn) btn.textContent = 'Reanudar cronómetro';
+        return;
+      }
+      if (btn) btn.textContent = 'Pausar cronómetro';
+      timerIntervalId = setInterval(function() {
+        if (timerSeconds > 0) timerSeconds -= 1;
+        if (disp) disp.textContent = formatMMSS(timerSeconds);
+        if (timerSeconds === 0) {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
+          if (btn) btn.textContent = 'Sesión completada';
+        }
+      }, 1000);
+    }
+
+    function resetClassTimer(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmar reinicio';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reiniciar';
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reiniciar';
+      }
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+      timerSeconds = 90 * 60;
+      const disp = document.getElementById('timer-display');
+      const tBtn = document.getElementById('timer-toggle-btn');
+      if (disp) disp.textContent = '90:00';
+      if (tBtn) tBtn.textContent = 'Iniciar cronómetro';
+    }
+
+    /* ==================== REINICIO DE PROGRESO ==================== */
+    async function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Clic nuevamente para confirmar';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Restablecer respuestas guardadas';
+      }
+      appState.prereqs = {};
+      appState.inicioPrediction = '';
+      appState.actA = '';
+      appState.actB = '';
+      appState.reto2 = '';
+      appState.simJustification = '';
+      ['pre-1', 'pre-2', 'pre-3', 'pre-4'].forEach(function(id) {
+        const b = document.getElementById(id);
+        if (b) b.setAttribute('aria-pressed', 'false');
+      });
+      const selA = document.getElementById('act-a-select'); if (selA) selA.value = '';
+      const selB = document.getElementById('act-b-select'); if (selB) selB.value = '';
+      const selR2 = document.getElementById('reto2-select'); if (selR2) selR2.value = '';
+      const note = document.getElementById('sim-justification'); if (note) note.value = '';
+      const fbI = document.getElementById('inicio-feedback'); if (fbI) fbI.innerHTML = '';
+      const fbA = document.getElementById('act-a-feedback'); if (fbA) fbA.innerHTML = '';
+      const fbB = document.getElementById('act-b-feedback'); if (fbB) fbB.innerHTML = '';
+      const fbR2 = document.getElementById('reto2-feedback'); if (fbR2) fbR2.innerHTML = '';
+      const msg = document.getElementById('reset-msg');
+      if (msg) msg.textContent = 'Todas las respuestas guardadas de esta sesión fueron restablecidas.';
+      updatePrereqFeedback();
+      await persistState();
+    }
+
+    /* ==================== KATEX Y OBSERVADOR DE SCROLL ==================== */
+    function renderMathIn(rootEl) {
+      if (typeof renderMathInElement === 'function' && rootEl) {
+        renderMathInElement(rootEl, {
+          delimiters: [
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      // Restore saved state if available
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            Object.assign(appState, saved);
+          }
+        } catch (e) {
+          /* Ignore load errors */
+        }
+      }
+
+      // Apply restored UI states
+      for (const id in appState.prereqs) {
+        if (Object.prototype.hasOwnProperty.call(appState.prereqs, id) && appState.prereqs[id]) {
+          const btn = document.getElementById(id);
+          if (btn) btn.setAttribute('aria-pressed', 'true');
+        }
+      }
+      updatePrereqFeedback();
+
+      const pSel = document.getElementById('sim-preset');
+      if (pSel) pSel.value = appState.simPreset;
+      const pSlider = document.getElementById('sim-param-slider');
+      const pNum = document.getElementById('sim-param-num');
+      if (pSlider) pSlider.value = appState.simParam;
+      if (pNum) pNum.value = appState.simParam;
+      const noteEl = document.getElementById('sim-justification');
+      if (noteEl && appState.simJustification) noteEl.value = appState.simJustification;
+
+      const selA = document.getElementById('act-a-select');
+      if (selA && appState.actA) { selA.value = appState.actA; evaluateActivityA(appState.actA); }
+      const selB = document.getElementById('act-b-select');
+      if (selB && appState.actB) { selB.value = appState.actB; evaluateActivityB(appState.actB); }
+      const selR2 = document.getElementById('reto2-select');
+      if (selR2 && appState.reto2) { selR2.value = appState.reto2; evaluateReto2(appState.reto2); }
+      if (appState.inicioPrediction) renderInicioFeedback(appState.inicioPrediction);
+
+      // Render all visuals
+      renderInicioPlot();
+      setTveView(appState.tveView || 'abs');
+      setFermatView(appState.fermatView || 'x2');
+      setConcView(appState.concView || 'tang');
+      renderStaticExamples();
+      setSimPreset(appState.simPreset || 'cubica');
+      syncReto1FromSlider(appState.reto1C || 0);
+      renderReto2Plot();
+      updateProgressBadge();
+
+      renderMathIn(document.body);
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
